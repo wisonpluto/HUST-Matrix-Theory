@@ -1,0 +1,1446 @@
+% ============================================================
+% 华中科技大学《矩阵论》历年真题集（2000—2025）
+% 排版参照「李林六套卷做题本」竖版样式：A4竖版、页眉横线、题号加粗、题目下方留白
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{hyperref}
+
+% ---------- 目录层级与超链接（对齐讲义风格）----------
+\setcounter{tocdepth}{2}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,pdftitle={矩阵论历年真题 真题分册}}
+
+% ---------- 页面设置 ----------
+\geometry{
+  a4paper,
+  top=2.2cm,
+  bottom=2.0cm,
+  left=2.0cm,
+  right=2.0cm,
+  headheight=14pt,
+  headsep=0.6cm
+}
+
+% ---------- 自定义命令（补充未定义的数学函数名）----------
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Tr}{tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sgn}{sgn}
+
+% ---------- 页眉页脚（李林做题本风格）----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray!60!black}华中科技大学《矩阵论》真题分册}
+\fancyhead[R]{\small\color{gray!60!black}2025—2000 年}
+\fancyfoot[C]{\small 第\ \thepage\ 页}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ---------- 年份标题 ----------
+\newif\iffirstyear\firstyeartrue
+\newcommand{\yearSection}[1]{%
+  \iffirstyear\firstyearfalse\else\clearpage\fi
+  \phantomsection
+  \addcontentsline{toc}{subsection}{#1}
+  \begin{center}
+    {\LARGE\bfseries #1}
+  \end{center}
+  \vspace{0.3cm}
+  \hrule
+  \vspace{0.6cm}
+}
+
+% ---------- 大题标题 ----------
+\newcommand{\bigitem}[1]{%
+  \vspace{0.5cm}
+  \noindent{\bfseries\large #1}
+  \par
+  \vspace{0.3cm}
+}
+
+% ---------- 小标题 ----------
+\newcommand{\smallitem}[1]{%
+  \noindent #1
+  \par
+  \vspace{0.25cm}
+}
+
+% ---------- 大题之间留白（作答区）----------
+% 非填空大题独占一页：题目在上，其余整页留白供作答
+\newcommand{\bigpagebreak}{\clearpage}
+
+% ---------- 填空题/选择题小题后留白（半页，使每页2道小题）----------
+\newcommand{\fillblank}{\vspace*{9.5cm}}
+
+% ---------- 习题课扩展块（非原卷内容，统一灰底标注）----------
+\newcommand{\extheader}[1]{%
+  \par\vspace{0.4cm}
+  \noindent\colorbox{gray!12}{\parbox{\dimexpr\textwidth-2\fboxsep}{\centering\bfseries #1}}\par
+  \vspace{0.35cm}
+}
+\newcommand{\extnote}[1]{%
+\noindent{\small\color{gray!65!black}缺条件待补}\par
+}
+\newcommand{\extitem}[1]{%
+  \par\noindent\textbf{#1}\par\vspace{0.2cm}
+}
+
+% ---------- 习题课补充题标题 ----------
+\newcommand{\exq}[1]{%
+  \par\vspace{0.4cm}
+  \noindent{\bfseries\large #1}
+  \par\vspace{0.3cm}
+}
+
+
+\begin{document}
+
+% ---------- 封面 ----------
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\Huge\bfseries 华中科技大学\\[0.5em]《矩阵论》历年真题\par}
+  \vspace{1.2cm}
+  {\Large\bfseries 真题分册\par}
+  \vspace{1.2cm}
+  {\Large 2025 年 — 2000 年\par}
+  \vspace{2cm}
+  {\large 题目集 · 含作答留白\par}
+  \vspace{0.8cm}
+  {\large 参考答案见《答案分册》\par}
+  \vfill
+  {\normalsize 整理排版：矩阵论复习资料\par}
+  \vspace{2cm}
+\end{titlepage}
+
+% ---------- 目录 ----------
+\clearpage
+\renewcommand{\contentsname}{目录}
+\tableofcontents
+
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{历年试题}
+\section*{历年试题}
+\vspace{0.3cm}
+
+\noindent{\small\color{gray!70!black}本册按年份从 2025 年到 2000 年编排，每年一套，题目下方留白供作答；参考答案见《答案分册》。}
+
+% ===== 2025年 =====
+
+\yearSection{2025年}
+
+
+\bigitem{一、填空题（15分）（每小题3分，共5小题）}
+\smallitem{1. 给定$A=\begin{pmatrix}1 & 2 & -4 \\ 3 & 0 & 12 \\ -20 & -1 & 2\end{pmatrix}$，则$\|A\|_{\infty}=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{2. 若$A$为3阶方阵，$A$的最小多项式$M_{A}(\lambda)=(\lambda-2)^{2}$，则$I+A^{T}$的Jordan标准形为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{3. 矩阵$\begin{pmatrix}2 & -1 \\ 4 & -4\end{pmatrix}$的LDV分解为：\mbox{\_\_\_\_\_\_\_\_}}
+\fillblank
+\smallitem{4. 矩阵$\begin{pmatrix}2 & t & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3\end{pmatrix}$是正规矩阵的充要条件是$t$满足\mbox{\_\_\_\_\_\_\_\_}。}
+\clearpage
+\smallitem{5. 矩阵$\begin{pmatrix}1 & 0 & 0 \\ 2 & 1 & 0 \\ 0 & 0 & 0\end{pmatrix}$的M-P逆为\_\_\_\_\_\_\_\_。}
+\fillblank
+
+\bigpagebreak
+\bigitem{二、（15分）}
+设$V_{3}(R)$上线性变换$T$在基$\{\alpha_{1},\alpha_{2},\alpha_{3}\}$下的变换矩阵为
+\[A=\begin{pmatrix}3 & 1 & 1 \\ 0 & 4 & 0 \\ -1 & 1 & 5\end{pmatrix}.\]
+\smallitem{（1）求$V_{3}(R)$的基$\{\beta_{1},\beta_{2},\beta_{3}\}$，使得$T$在该基下的变换矩阵$B$为Jordan矩阵。}
+\smallitem{（2）求$T$的最小多项式。}
+
+\bigpagebreak
+\bigitem{三、（15分）}
+设$B,C$为给定的2阶实矩阵，令
+\[W=\{A\in\mathbb{R}^{2\times2}\mid BA+AC=0\}.\]
+\smallitem{（1）证明$W$是$\mathbb{R}^{2\times2}$的子空间；}
+\smallitem{（2）求$W$的维数和一组基。}
+\noindent{\small\color{gray!65!black}缺条件待补}\par
+
+\bigpagebreak
+\bigitem{四、（10分）}
+计算矩阵$A=\begin{pmatrix}1 & 2 \\ 2 & 1 \\ 0 & 0\end{pmatrix}$的奇异值分解$A=U\Sigma V^{H}$（请给出$U,\Sigma,V$具体矩阵形式）。
+
+\bigpagebreak
+\bigitem{五、计算题（共30分）}
+\smallitem{（1）（10分）已知$A=\begin{pmatrix}1 & 0 \\ 0 & 1 \\ 1 & 0\end{pmatrix}$，$b=(1,1,1,1,1,0)^{T}$，求方程组$(I_{2}\otimes A)x=b$的最佳最小二乘解。}
+\clearpage
+\smallitem{（2）（10分）设矩阵$A=\begin{pmatrix}0 & -1 & 1 \\ 1 & 2 & -1 \\ 1 & 1 & 0\end{pmatrix}$，计算矩阵幂级数
+\[\sum_{k=0}^{\infty}\frac{(-1)^{k}A^{2k}}{(2k+1)!}\]
+（提示：$\displaystyle\sin x=\sum_{k=0}^{\infty}\frac{(-1)^{k}x^{2k+1}}{(2k+1)!}$）}
+\smallitem{（3）（10分）求解矩阵方程$AX+XB=C$。}
+\noindent{\small\color{gray!65!black}缺条件待补}\par
+\clearpage
+
+\bigpagebreak
+\bigitem{六、证明题（共15分）}
+\smallitem{（1）（8分）设$n$阶方阵$A$是正规阵，证明$A$可分解为
+\[A=\sum_{i=1}^{n}\lambda_{i}X_{i}X_{i}^{H},\]
+其中$\lambda_{1},\lambda_{2},\cdots,\lambda_{n}$是$A$的$n$个特征值，$X_{i}$是$\lambda_{i}$对应的特征向量，且相互标准正交。}
+\clearpage
+\smallitem{（2）（7分）设$A\in\mathbb{C}^{n\times k}$的列向量构成标准正交组，证明$AA^{H}$为正交投影矩阵。}
+
+\yearSection{2024年}
+
+
+\bigitem{一、填空题（15分，每小题3分，共5小题）}
+\smallitem{1. 已知线性变换$T(x)$，则$T$在自然基下的矩阵为\_\_\_\_\_\_\_\_。}
+\noindent{\small\color{gray!65!black}缺条件待补}\par
+\fillblank
+\smallitem{2. 已知3阶矩阵$A$的三个特征值为$a,b,c$，则$a^{2}+b^{2}+c^{2}=$\_\_\_\_\_\_\_\_。}
+\noindent{\small\color{gray!65!black}缺条件待补}\par
+\clearpage
+\smallitem{3. 已知含复数元素的行向量$\alpha$，则其M-P逆$\alpha^{+}=$\_\_\_\_\_\_\_\_。}
+\noindent{\small\color{gray!65!black}缺条件待补}\par
+\fillblank
+\smallitem{4. 已知矩阵$A,B$，则$\det(A\otimes B)=$\_\_\_\_\_\_\_\_。}
+\noindent{\small\color{gray!65!black}缺条件待补}\par
+\clearpage
+\smallitem{5. 已知矩阵$A$为对角元全为 0 的上三角矩阵，则$f(A)=$\_\_\_\_\_\_\_\_。}
+\noindent{\small\color{gray!65!black}缺条件待补}\par
+\fillblank
+
+\bigpagebreak
+\bigitem{二、（15分）}
+设$T$是$\mathbb{R}^{2\times2}$到$\mathbb{R}^{2\times2}$上的变换，且对$\forall X\in\mathbb{R}^{2\times2}$有$T(X)=BXC$，其中
+\[B=\begin{pmatrix}2 & 0 \\ 1 & 3\end{pmatrix},\qquad C=\begin{pmatrix}-2 & 1 \\ 0 & 1\end{pmatrix}.\]
+求$\mathbb{R}^{2\times2}$的一组基$\beta$，使$T$在基$\beta$下的矩阵为对角矩阵。\par
+
+\bigpagebreak
+\bigitem{三、（15分）}
+已知 3 阶矩阵$A$。\par
+\smallitem{（1）求$A$的Jordan标准形；}
+\smallitem{（2）证明矩阵序列$A^{k}$在$k\to\infty$时发散。}
+\noindent{\small\color{gray!65!black}缺条件待补}\par
+
+\bigpagebreak
+\bigitem{四、（10分）}
+求矩阵$A$的奇异值分解$A=U\Sigma V^{H}$。\par
+\noindent{\small\color{gray!65!black}缺条件待补}\par
+
+\bigpagebreak
+\bigitem{五、计算题（共30分）}
+\smallitem{（1）（15分）已知矩阵$A$和向量$x$，求$x$在$R(A^{+})$中的正交投影。}
+\noindent{\small\color{gray!65!black}缺条件待补}\par
+\clearpage
+\smallitem{（2）（15分）求解非齐次线性微分方程组$x'(t)=Ax(t)+f(t)$。}
+\noindent{\small\color{gray!65!black}缺条件待补}\par
+\clearpage
+
+\bigpagebreak
+\bigitem{六、证明题（共15分）}
+\smallitem{（1）（8分）设矩阵$A$满足$\|A\|_{F}=\|A\|_{2}$，证明$A$可表示为一个列向量与一个行向量的乘积。}
+\noindent{\small\color{gray!65!black}缺条件待补}\par
+\clearpage
+\smallitem{（2）（7分）设矩阵$A$与$B$没有相同的特征值，证明题中给定的两个分块矩阵相似。}
+\noindent{\small\color{gray!65!black}缺条件待补}\par
+
+% ===== 2023年 =====
+
+\yearSection{2023年}
+
+\bigitem{一、填空题（15分，每小题3分，共5小题）}
+\smallitem{1. 记$W$为实数域上的所有3阶对称矩阵构成的线性空间，则$W$的维数为\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{2. 设自然基$E_{ij}\in\mathbb{R}^{m\times n}$，该矩阵在第$i$行、第$j$列交叉位置为1，其余位置为0，则$E_{ij}$的M-P广义逆为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{3. 矩阵$A=\begin{pmatrix}2 & 15 & 14 \\ 3 & 7 & -12 \\ -20 & -1 & 2\end{pmatrix}$，则$\|A\|_{\infty}=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{4. 矩阵$A=\begin{pmatrix}1 \\ 1 \\ 1\end{pmatrix}(1,1,1)$，$A$的最大奇异值为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{5. $\{v_{1},\ldots,v_{n}\}$是$\mathbb{R}^{n}$的一组标准正交基，则$v_{1}v_{1}^{T}+\cdots+v_{n}v_{n}^{T}=$\_\_\_\_\_\_\_\_。}
+\fillblank
+
+\bigpagebreak
+\bigitem{二、（15分）}
+设$T$是数域$F$上的$n$维线性空间$V_{n}(F)$上的线性变换，设有非零向量$\alpha\in V_{n}(F)$使得$T^{n-1}(\alpha)\neq0$且$T^{n}(\alpha)=0$。\par
+\smallitem{（1）证明$\{\alpha,T(\alpha),T^{2}(\alpha),\ldots,T^{n-1}(\alpha)\}$是$V_{n}(F)$的一组基；}
+\smallitem{（2）求线性变换在基$\{\alpha,T(\alpha),T^{2}(\alpha),\ldots,T^{n-1}(\alpha)\}$下的矩阵$A$。}
+
+\bigpagebreak
+\bigitem{三、（15分）}
+设$T$为$P_{3}[x]$上的线性变换，$A=\begin{pmatrix}-1 & -2 & 6 \\ -1 & 0 & 3 \\ -1 & -1 & 4\end{pmatrix}$为$T$在基$\{1,x,x^{2}\}$下的矩阵。\par
+\smallitem{（1）求一组基$\{f_{1},f_{2},f_{3}\}$，使得在这组基下的矩阵为Jordan标准形，并求$J$；}
+\smallitem{（2）给出$T$的一个二维不变子空间$W$，且$W$不构成特征子空间。}
+
+\bigpagebreak
+\bigitem{四、（10分）}
+设3阶方阵$A$满足$Ax=2x-3(x,u_{1})u_{1}-2(x,u_{2})u_{2}$，其中$u_{1}=\frac{1}{\sqrt{3}}(1,1,1)^{T}$，$u_{2}=\frac{1}{\sqrt{2}}(1,-1,0)^{T}$。求矩阵$A$的奇异值分解。\par
+
+\bigpagebreak
+\bigitem{五、计算题（共30分）}
+\smallitem{（1）（15分）给定方程组$Ax=b$，其中$A=\begin{pmatrix}1 & 2 & 0 & 1 \\ 1 & 2 & 1 & 1 \\ 2 & 4 & 1 & 2\end{pmatrix}$，$b=(1,1,1)^{T}$。问方程组是否有解？若有解，求最小范数解；若无解，求最小二乘解。}
+\clearpage
+\smallitem{（2）（15分）求解以下微分方程组：$X^{'}(t)=\begin{pmatrix}2 & 1 & -1 \\ -3 & -1 & 1 \\ 9 & 3 & -4\end{pmatrix}X(t)$，$X(0)=(0,3,0)^{T}$。}
+\clearpage
+
+\bigpagebreak
+\bigitem{六、证明题（共15分）}
+\smallitem{（1）（8分）设$A,B$为$n$阶方阵，证明$\|A\otimes B-B\otimes A\|_{2}\leq2\|A\|_{2}\|B\|_{2}$，这里$\|\cdot\|_{2}$表示矩阵的2范数（由向量的2范数诱导）。}
+\clearpage
+\smallitem{（2）（7分）矩阵$A=(A_{1},A_{2},\ldots,A_{n})\in\mathbb{R}^{m\times n}$，$\alpha=(1,\ldots,1)\in\mathbb{R}^{1\times n}$。则当向量$x\in\mathbb{R}^{m\times1}$取何值，使得$\|A-\alpha\otimes x\|_{F}$最小？这里$\|\cdot\|_{F}$表示矩阵的Frobenius范数。}
+
+% ===== 2022年 =====
+
+\yearSection{2022年}
+
+\bigitem{一、填空题（15分，每小题3分，共5小题）}
+\smallitem{1. 设$T$为$\mathbb{R}^{2}$上的线性变换，且$T((x_{1},x_{2})^{T})=(x_{1},0)^{T}$，则$N(T)=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{2. 矩阵$\begin{pmatrix}1 & 2 \\ 0 & 0\end{pmatrix}$的M-P广义逆为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{3. 设$A=\begin{pmatrix}2 & 1 & 0 & 0 \\ 0 & 2 & 1 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3\end{pmatrix}$，则$\sin(2I-A)=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{4. 令$A=\begin{pmatrix}0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0\end{pmatrix}$，以及$I_{3}$表示三阶单位矩阵，则$\lim_{n\to\infty}(I_{3}+\frac{A}{n})^{n}=$\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{5. 设$A=\begin{pmatrix}-2 & 7 & -2 \\ 1 & 6 & 1 \\ 5 & 1 & -3\end{pmatrix}$，$B=\begin{pmatrix}2 & 1 & 2 & 0 \\ 3 & 2 & 1 & 5 \\ 1 & -1 & 2 & 4 \\ 1 & -1 & 0 & 1\end{pmatrix}$，则$\Tr(A\otimes B)=$\_\_\_\_\_\_\_\_。}
+\fillblank
+
+\bigpagebreak
+\bigitem{二、（15分）}
+设$A=\begin{pmatrix}1 & 0 & 0 & 0 \\ -1 & 2 & 1 & 1 \\ 0 & 0 & 3 & 1 \\ 0 & 0 & -1 & 1\end{pmatrix}$，求可逆矩阵$P$及Jordan阵$J_{A}$，使得$P^{-1}AP=J_{A}$。\par
+
+\bigpagebreak
+\bigitem{三、（15分）}
+设$T:P_{3}[x]\to P_{3}[x]$，且$T(p(x))=xp^{'}(x)+p^{''}(x)$，$\forall p(x)\in P_{3}[x]$。\par
+\smallitem{（1）求在基$\{1,x,x^{2}\}$下的矩阵$A$；}
+\smallitem{（2）求在基$\{1,x,1+x^{2}\}$下的矩阵$B$；}
+\smallitem{（3）求一个方阵$P$，使$B=P^{-1}AP$；}
+\smallitem{（4）对于$p(x)=a_{0}+a_{1}x+a_{2}(1+x^{2})$，求$T^{n}(p(x))$。}
+
+\bigpagebreak
+\bigitem{四、（10分）}
+计算矩阵$A=\begin{pmatrix}1 & 1 & 0 \\ 0 & 1 & 1\end{pmatrix}$的奇异值（SVD）分解$A=U\Sigma V^{H}$（请给出$U,\Sigma,V$具体矩阵形式）。\par
+
+\bigpagebreak
+\bigitem{五、计算题（共30分）}
+\smallitem{（1）（15分）给定向量$\alpha_{1}=(1,1,0,1)^{T}$，$\alpha_{2}=(0,0,1,0)^{T}$，并定义$\mathbb{R}^{4}$中的子空间$V=L\{\alpha_{1},\alpha_{2}\}$。求$V$的正交补子空间$V^{\perp}$中距离$b=(3,3,2,1)^{T}$最近的向量。}
+\clearpage
+\smallitem{（2）（15分）设$A=\begin{pmatrix}2 & 0 & 0 \\ 1 & 2 & 3 \\ 4 & 0 & 1\end{pmatrix}$，求解微分方程组$x^{'}(t)=Ax(t)$，$x(0)=(1,1,1)^{T}$。}
+\clearpage
+
+\bigpagebreak
+\bigitem{六、证明题（共15分）}
+\smallitem{（1）（8分）设$U\in\mathbb{C}^{n\times n}$为酉矩阵，证明存在Hermite矩阵$A$，使得$U=e^{iA}$且$UA=AU$，这里$i$为虚数单位。}
+\clearpage
+\smallitem{（2）（7分）设$A$和$C$为$n$阶方阵，$A$的特征值$\lambda_{i}$，$i=1,2,\ldots,n$都是实数，求证下面的矩阵方程有唯一解：$X+A^{2}XA^{2}=C$。}
+
+% ===== 2021年 =====
+
+\yearSection{2021年}
+
+\bigitem{一、填空题（15分，每小题3分，共5小题）}
+\smallitem{1. 设$A=\begin{pmatrix}2 & 1 & 0 & i \\ 0 & 2 & 0 & 0 \\ 0 & 0 & 3 & -1 \\ 0 & 0 & 0 & 3\end{pmatrix}$，则$\|A\|_{\infty}=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{2. 矩阵$\begin{pmatrix}1 & 1 \\ 1 & 1\end{pmatrix}$的M-P广义逆为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{3. 已知矩阵$A=\begin{pmatrix}1 & 3 & 2 \\ 2 & 8 & 5 \\ 1 & 11 & 4\end{pmatrix}$，则$A$的LDV分解为\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{4. 令$A=\begin{pmatrix}0.1 & 0.3 \\ 0.7 & 0.6\end{pmatrix}$，则$\sum_{k=1}^{\infty} A^{k}=$\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{5. $\mathbb{R}^{3}$中的镜像变换$S$定义为$S(x)=x-2(x,u)u$，这里$u$为单位向量。若$S((1,0,1)^{T})=(-1,1,0)^{T}$，则$S((1,1,1)^{T})=$\_\_\_\_\_\_\_\_。}
+\fillblank
+
+\bigpagebreak
+\bigitem{二、（15分）}
+已知$T$是$\mathbb{R}^{2\times2}$到$\mathbb{R}^{2\times2}$上的变换，且对$\forall X\in\mathbb{R}^{2\times2}$，有$T(X)=BXC$，其中$B=\begin{pmatrix}2 & 0 \\ 1 & 3\end{pmatrix}$，$C=\begin{pmatrix}-2 & 1 \\ 0 & 1\end{pmatrix}$。\par
+\smallitem{（1）证明$T$是线性变换；}
+\smallitem{（2）求$T$在基$\{E_{11},E_{21},E_{12},E_{22}\}$下的矩阵$A$；}
+\smallitem{（3）求$\mathbb{R}^{2\times2}$的一组基，使$T$在该基下有对角矩阵表示。}
+
+\bigpagebreak
+\bigitem{三、（15分）}
+设矩阵$A=\begin{pmatrix}3 & 2 & -1 \\ -1 & 0 & 1 \\ -1 & -2 & 3\end{pmatrix}$。\par
+\smallitem{（1）求其Jordan标准型$J_{A}$及相应的矩阵$P$，使得$P^{-1}AP=J_{A}$；}
+\smallitem{（2）求微分方程$x^{'}(t)=Ax(t)$，$x(0)=(1,2,1)^{T}$。}
+
+\bigpagebreak
+\bigitem{四、（10分）}
+计算矩阵$A=\begin{pmatrix}1 & -2 & 0 \\ 0 & -2 & 1\end{pmatrix}$的奇异值（SVD）分解$A=U\Sigma V^{H}$（请给出$U,\Sigma,V$具体矩阵形式）。\par
+
+\bigpagebreak
+\bigitem{五、计算题（共20分）}
+\smallitem{（1）（10分）矩阵$A=\begin{pmatrix}1 & 0 & 1 \\ 0 & 1 & -1 \\ 1 & 0 & 1\end{pmatrix}$，$b=(3,0,4)^{T}$。计算不相容方程组$Ax=b$的最佳最小二乘解。}
+\clearpage
+\smallitem{（2）（10分）设$A=\begin{pmatrix}2 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0\end{pmatrix}$，计算$e^{A}\sin(I-A)$。}
+\clearpage
+
+\bigpagebreak
+\bigitem{六、证明题（共15分）}
+\smallitem{（1）（8分）假设$A\in\mathbb{C}^{n\times n}$为Hermite矩阵，$I$为$n$阶单位矩阵。证明：$A^{+}=\lim_{t\to0}(A^{2}+tI)^{-1}A$。}
+\clearpage
+\smallitem{（2）（7分）设非奇异矩阵$A\in\mathbb{R}^{n\times n}$，向量$b\in\mathbb{R}^{n}$，并设$\sigma_{1}$和$\sigma_{n}$分别为$A$的最大和最小奇异值。若$Ax=b$且$A(x+\Delta x)=b+\Delta b$，证明：$\frac{\|\Delta x\|_{2}}{\|x\|_{2}}\leq\gamma\frac{\|\Delta b\|_{2}}{\|b\|_{2}}$，其中$\gamma=\frac{\sigma_{1}}{\sigma_{n}}$，范数为向量的2范数。}
+
+% ===== 2020年 =====
+
+\yearSection{2020年}
+
+\bigitem{一、填空题（15分，每小题3分，共5小题）}
+\smallitem{1. 设方阵$A\in\mathbb{C}^{4\times4}$的最小多项式为$m_{A}(\lambda)=(\lambda-1)^{k}(\lambda-2)$。则当$k=$\_\_\_\_\_\_\_\_时，$A$可相似对角化。}
+\fillblank
+\smallitem{2. $\mathbb{R}^{3}$中的线性变换$Tx=x-(1-k)(x,u)u$，其中$k$是常数，$u=\frac{1}{\sqrt{3}}(1,1,1)^{T}$，则线性变换$T$的3个特征值为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{3. 矩阵$A=\begin{pmatrix}2 & 1 \\ 4 & 2\end{pmatrix}$的奇异值为\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{4. 设矩阵$A=\begin{pmatrix}-1 & 0 & 2 \\ 3+i & 5 & 1+i \\ 2 & i & 2\end{pmatrix}$，则$\|A\|_{1}=$\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{5. $A=\frac{1}{3}\begin{pmatrix}7 & -2 \\ 2 & 2\end{pmatrix}$，$B=\begin{pmatrix}1 & 11 & 15 \\ 0 & 2 & 17 \\ 0 & 0 & 3\end{pmatrix}$，则$\tr(A\otimes B)=$\_\_\_\_\_\_\_\_。}
+\fillblank
+
+\bigpagebreak
+\bigitem{二、（15分）}
+设$T(A)=PA$，$\forall A\in\mathbb{R}^{2\times2}$，这里$P=\begin{pmatrix}1 & 1 \\ 0 & 0\end{pmatrix}$。求线性变换$T$在$\mathbb{R}^{2\times2}$的自然基$E_{11},E_{12},E_{21},E_{22}$下的矩阵$B$及$N(T)$。\par
+
+\bigpagebreak
+\bigitem{三、（15分）}
+设矩阵$A=\begin{pmatrix}2 & -1 & -1 \\ 2 & -1 & -2 \\ -1 & 1 & 2\end{pmatrix}$。\par
+\smallitem{（1）写出其Jordan标准型$J_{A}$以及相应的相似变换矩阵$P$，使得$P^{-1}AP=J_{A}$。}
+\smallitem{（2）求解微分方程组$x^{'}(t)=Ax(t)$，$x(0)=(1,2,1)^{T}$。}
+
+\bigpagebreak
+\bigitem{四、（15分）}
+计算矩阵$A=\begin{pmatrix}-1 & 1 & 0 \\ 0 & -1 & 1\end{pmatrix}$的奇异值（SVD）分解$A=U\Sigma V^{H}$，请给出矩阵$U,\Sigma,V$的具体形式。\par
+
+\bigpagebreak
+\bigitem{五、（15分）}
+设矩阵$A=\begin{pmatrix}1 & 1 \\ 2 & 0 \\ 0 & 1\end{pmatrix}$，向量$b=(1,2,1)^{T}$。计算不相容方程组$Ax=b$的最佳最小二乘解。\par
+
+\bigpagebreak
+\bigitem{六、（7分）}
+矩阵$A\in\mathbb{C}^{n\times n}$，$I$是单位矩阵，证明：对任意的常数$\alpha>0$，下面的不等式成立：\par
+$\|(\alpha I+A^{H}A)^{-1}A^{H}\|_{2}\leq\frac{1}{\sqrt{2\alpha}}.$\par
+
+\bigpagebreak
+\bigitem{七、（8分）}
+设$A\in\mathbb{R}^{m\times n}$，$\rank(A)=1$，证明$A^{+}=\frac{1}{a}A^{T}$，其中$a=\sum_{i=1}^{m} \sum_{j=1}^{n} |a_{ij}|^{2}$。\par
+
+\bigpagebreak
+\bigitem{八、（10分）}
+设矩阵$A=\begin{pmatrix}2 & 1 \\ 0 & 2\end{pmatrix}$，$B=\begin{pmatrix}1 & 0 \\ 2 & 1\end{pmatrix}$，$C=\begin{pmatrix}1 & 3 \\ 1 & 0\end{pmatrix}$，求解下面的矩阵方程，其中$X$为未知矩阵：$AXB-X=C$。\par
+
+% ---- 习题课扩展：2020年一(2) 的展开（非原卷内容）----
+\bigpagebreak
+\extheader{【老师习题课扩展】2020 年一(2) 的展开（非原卷内容）}
+\extnote{2020 年原卷此题为第一大题第 2 小题，3 分填空题，只要求写出三个特征值，没有下面两问。以下两问是老师在习题课上对该题的展开，单独列出，供同型大题训练。}
+
+\noindent\textbf{原题回顾}\quad$\mathbb{R}^{3}$中的线性变换$T(x)=x-(1-k)(x,u)u$，其中$k$为实数，$u=\frac{1}{\sqrt{3}}(1,1,1)^{T}$。原题：$T$的三个特征值为\underline{\hspace{2cm}}。\par
+\extnote{原题答案：$k,\ 1,\ 1$。}
+
+\extitem{扩展（1）} 求$T$在自然基$e_{1}=(1,0,0)^{T},e_{2}=(0,1,0)^{T},e_{3}=(0,0,1)^{T}$下的矩阵$A$。\par
+\vspace*{7.8cm}
+
+\clearpage
+\extitem{扩展（2）} 求$\mathbb{R}^{3}$的一组基，使$T$在该基下的矩阵为对角矩阵，并写出该对角矩阵。\par
+\vspace*{8.2cm}
+
+\par\vspace{0.2cm}\noindent{\color{gray!45}\rule{\textwidth}{0.4pt}}\par\vspace{0.15cm}
+\extnote{【参考结论】记$J$为三阶全 1 矩阵，$t=\frac{1-k}{3}$，则$A=I-tJ$，即对角元为$1-t$、其余元素为$-t$。取$v_{1}=u$，$v_{2}=\frac{1}{\sqrt{2}}(1,-1,0)^{T}$，$v_{3}=\frac{1}{\sqrt{6}}(1,1,-2)^{T}$，令$P=(v_{1},v_{2},v_{3})$，则$P^{-1}AP=\diag(k,1,1)$。思路与讲义例题 5.2 一致：把$\mathbb{R}^{3}$拆成$L\{u\}$与$u^{\perp}$。}
+
+% ===== 2019年 =====
+
+\yearSection{2019年}
+
+\bigitem{一、填空题（15分，每小题3分，共5小题）}
+\smallitem{1. 已知矩阵$A$为4阶方阵，$A$的最小多项式为$m_{A}(\lambda)=(\lambda-1)(\lambda-2)^{2}$，则$A$的Jordan标准型是\_\_\_\_\_\_\_\_或\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{2. 设线性变换$T$在基$\{\alpha_{1},\alpha_{2},\alpha_{3}\}$下的矩阵为$\begin{pmatrix}\lambda & 1 & 0 \\ 0 & \lambda & 1 \\ 0 & 0 & \lambda\end{pmatrix}$，则$T$在$\{\alpha_{3},\alpha_{2},\alpha_{1}\}$下的矩阵为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{3. 矩阵$A=\begin{pmatrix}1 & 1 & 0 \\ 1 & 2 & 1 \\ 2 & 3 & 2\end{pmatrix}$的LDV分解是\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{4. 已知3阶方阵$A=\begin{pmatrix}i & 2i & 0 \\ -1 & 3 & 1 \\ 3 & 2 & 3+3i\end{pmatrix}$，其中$i=\sqrt{-1}$，则$\|A\|_{1}=$\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{5. 矩阵$A=\begin{pmatrix}0 & 1 & 1 & -1 & 5 \\ 0 & 2 & 0 & 0 & 0 \\ 2 & -1 & 2 & -4 & 0 \\ -2 & 2 & -2 & 2 & 10\end{pmatrix}$，$B=A^{T}$，则$\rank(A\otimes B)=$\_\_\_\_\_\_\_\_。}
+\fillblank
+
+\bigpagebreak
+\bigitem{二、（15分）}
+定义两组多项式序列
+\[T_{n+1}(x)=2xT_{n}(x)-T_{n-1}(x),\qquad (n+1)P_{n+1}(x)=(2n+1)xP_{n}(x)-nP_{n-1}(x),\]
+其中$n\geq1$，并且初始的多项式为$T_{0}(x)=P_{0}(x)=1$，$T_{1}(x)=P_{1}(x)=x$。两组多项式
+\[\{T_{0}(x),T_{1}(x),\ldots,T_{n}(x)\},\qquad \{P_{0}(x),P_{1}(x),\ldots,P_{n}(x)\}\]
+均构成多项式空间$P_{n}=L\{1,x,x^{2},\ldots,x^{n}\}$的基。\par
+\smallitem{（1）求从基$\{T_{0}(x),T_{1}(x),T_{2}(x),T_{3}(x)\}$到基$\{P_{0}(x),P_{1}(x),P_{2}(x),P_{3}(x)\}$的过渡矩阵。}
+\smallitem{（2）给定多项式$f(x)=2T_{2}(x)+3T_{3}(x)$，求$f(x)$在基$\{P_{0}(x),P_{1}(x),P_{2}(x),P_{3}(x)\}$下的坐标。}
+
+\bigpagebreak
+\bigitem{三、（15分）}
+已知线性空间$V=\mathbb{R}^{3}$，以及$V$的子空间$M=L\{(1,0,-1)^{T},(-1,0,1)^{T},(1,0,1)^{T}\}$，设$\sigma(x)$是$V$到$M$的正交投影变换。\par
+\smallitem{（1）给定一组标准正交基$\alpha_{1}=(\frac{1}{\sqrt{2}},0,\frac{1}{\sqrt{2}})^{T}$，$\alpha_{2}=(\frac{1}{\sqrt{2}},0,-\frac{1}{\sqrt{2}})^{T}$，$\alpha_{3}=(0,1,0)^{T}$，求$\sigma(x)$在该组基下的正交投影矩阵。}
+\smallitem{（2）给定一个向量$x=(1,2,1)^{T}$，求其投影后的向量。}
+
+\bigpagebreak
+\bigitem{四、（10分）}
+设线性空间$V_{4}(\mathbb{R})$的基为$\{\alpha_{1},\alpha_{2},\alpha_{3},\alpha_{4}\}$，$T$是线性空间$V_{4}(\mathbb{R})$上的线性变换，满足：\par
+$T(\alpha_{1})=2\alpha_{1}$；$T(\alpha_{2})=\alpha_{1}+2\alpha_{2}$；$T(\alpha_{3})=\alpha_{1}+2\alpha_{3}$；$T(\alpha_{4})=\alpha_{1}-\alpha_{2}+\alpha_{3}+\alpha_{4}$。\par
+求线性空间$V_{4}(\mathbb{R})$的一组基，使得线性变换$T$在该基下的矩阵为Jordan标准型。\par
+
+\bigpagebreak
+\bigitem{五、计算题（15分）}
+\smallitem{（1）（8分）计算矩阵$A=\begin{pmatrix}1 & 0 \\ 0 & 1 \\ 1 & 1\end{pmatrix}$的奇异值分解，并由此给出$A^{+}$。}
+\clearpage
+\smallitem{（2）（7分）计算矩阵$A=\begin{pmatrix}1 & 2 & 0 \\ 0 & 1 & 1 \\ 1 & 4 & 2\end{pmatrix}$的Moore-Penrose广义逆。}
+\clearpage
+
+\bigpagebreak
+\bigitem{六、（10分）}
+求解下面的一阶线性常系数微分方程组：$X^{'}(t)=\begin{pmatrix}2 & 2 & -1 \\ -1 & -1 & 1 \\ -1 & -2 & 2\end{pmatrix}X(t)$，$X(0)=(1,0,1)^{T}$。\par
+
+\bigpagebreak
+\bigitem{七、（10分）}
+设矩阵$A\in\mathbb{C}^{n\times n}$是正规矩阵，证明：\par
+\smallitem{（1）矩阵$A$和$A^{H}$有相同的特征向量。}
+\smallitem{（2）对任意的向量$x\in\mathbb{C}^{n}$，$Ax$和$A^{H}x$有相同的长度。}
+
+\bigpagebreak
+\bigitem{八、（10分）}
+设$A$和$C$都是$n\times n$的矩阵，$A$的特征值$\lambda_{i}$（$i=1,2,\ldots,n$）均为实数，证明矩阵方程$X+AXA+A^{2}XA^{2}=C$有唯一解。\par
+
+% ===== 2018年 =====
+
+\yearSection{2018年}
+
+\bigitem{一、填空题（15分，每小题3分，共5小题）}
+\smallitem{1. 已知4阶方阵$A$的Jordan标准型$J_{A}=\begin{pmatrix}2 & 1 & 0 & 0 \\ 0 & 2 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 1\end{pmatrix}$，则$A$的最小多项式$m_{A}(\lambda)=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{2. 已知3阶方阵$A$的LU分解为$A=\begin{pmatrix}2 & 0 & 0 \\ 1 & 3 & 0 \\ 3 & 3 & 4\end{pmatrix}\begin{pmatrix}2 & -1 & 2 \\ 0 & 4 & 3 \\ 0 & 0 & 1\end{pmatrix}$，则$A$的LDV分解为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{3. 已知3阶方阵$A=\begin{pmatrix}2 & -1 & a \\ 4 & -1 & b \\ 5 & 1 & 3\end{pmatrix}$，则行列式$|e^{A}|=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{4. 已知3阶方阵$A=\begin{pmatrix}i & 2 & 3+4i \\ -1 & 3 & 1 \\ 3 & 2i & 0\end{pmatrix}$，其中$i=\sqrt{-1}$，则$\|A\|_{1}=$\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{5. 已知$A=\begin{pmatrix}2 & 1 \\ 2 & 2\end{pmatrix}$，$B=\begin{pmatrix}1 & 0 & 0 \\ 2 & 2 & 0 \\ 0 & 1 & 3\end{pmatrix}$，则行列式$|A\otimes B|=$\_\_\_\_\_\_\_\_。}
+\fillblank
+
+\bigpagebreak
+\bigitem{二、计算题（15分，每小题5分，共3小题）}
+\smallitem{1. 已知$A=\begin{pmatrix}1 & 0 & -1 \\ 2 & 1 & 0 \\ 0 & 0 & 3\end{pmatrix}$，求矩阵$A$的Jordan标准形$J_{A}$及相似变换矩阵$P$，使$P^{-1}AP=J_{A}$。}
+\clearpage
+\smallitem{2. 已知矩阵$A=\begin{pmatrix}1 & 1 \\ 0 & 1 \\ 1 & 1\end{pmatrix}$，求线性方程组$Ax=(1,-1,-1)^{T}$的最佳最小二乘解。}
+\clearpage
+\smallitem{3. 已知$A=\begin{pmatrix}1 & -1 \\ 0 & 1\end{pmatrix}$，$B=\begin{pmatrix}1 & 0 \\ 1 & 1\end{pmatrix}$，$D=\begin{pmatrix}2 & -1 \\ 2 & 2\end{pmatrix}$，求解关于$X$的矩阵方程$AX+XB=D$。}
+\clearpage
+
+\bigpagebreak
+\bigitem{三、（15分）}
+$\mathbb{R}^{2\times2}$表示2阶实方阵构成的线性空间，$T$是$\mathbb{R}^{2\times2}$到$\mathbb{R}^{2\times2}$上的变换且满足：对$\forall X\in\mathbb{R}^{2\times2}$，有$TX=AX+A\circ X$，其中$A=\begin{pmatrix}1 & 1 \\ -1 & 2\end{pmatrix}$，$\circ$表示Hadamard乘积。\par
+\smallitem{（1）验证$T$是$\mathbb{R}^{2\times2}$上的线性变换；}
+\smallitem{（2）求$T$在基$E_{11}=\begin{pmatrix}1 & 0 \\ 0 & 0\end{pmatrix}$，$E_{12}=\begin{pmatrix}0 & 1 \\ 0 & 0\end{pmatrix}$，$E_{21}=\begin{pmatrix}0 & 0 \\ 1 & 0\end{pmatrix}$，$E_{22}=\begin{pmatrix}0 & 0 \\ 0 & 1\end{pmatrix}$下的矩阵$B$。}
+
+\bigpagebreak
+\bigitem{四、（15分）}
+已知复矩阵$A=\begin{pmatrix}i & 0 & i \\ 1 & 0 & 1\end{pmatrix}$，其中$i=\sqrt{-1}$。求$A$的奇异值分解。\par
+
+\bigpagebreak
+\bigitem{五、（15分）}
+已知一阶线性常系数齐次微分方程组$x^{'}(t)=Ax(t)$，$x(0)=(1,1,1)^{T}$，其中$A=\begin{pmatrix}0 & 1 & 0 \\ -1 & 2 & 0 \\ -1 & 1 & 1\end{pmatrix}$。\par
+\smallitem{（1）求矩阵函数$e^{At}$；}
+\smallitem{（2）求该常微分方程组的解。}
+
+\bigpagebreak
+\bigitem{六、（15分）}
+在线性空间$\mathbb{R}^{3}$中，定义子空间$W=\{(x_{1},x_{2},x_{3})^{T}\in\mathbb{R}^{3}\mid x_{1}-x_{2}+x_{3}=0\}$。\par
+\smallitem{（1）求从$\mathbb{R}^{3}$到子空间$W$的正交投影变换$P$；}
+\smallitem{（2）分别求$P$的零空间$N(P)$及像空间$R(P)$的标准正交基，且把$\mathbb{R}^{3}$分解成不变子空间的直和；}
+\smallitem{（3）求正交投影变换$P$在自然基$\{e_{1},e_{2},e_{3}\}$下的矩阵。}
+
+\bigpagebreak
+\bigitem{七、（10分）}
+若秩为$\gamma$的$n$阶方阵$A$为幂等矩阵（$1\leq\gamma<n$），且$A$为正规矩阵，证明$A$为半正定的Hermite阵。\par
+
+% ===== 2017年 =====
+
+\yearSection{2017年}
+
+\bigitem{一、判断题（2×6＝12分）}
+\smallitem{（1）若线性空间$V_{n}(F)$的基$\{\alpha_{1},\alpha_{2},\ldots,\alpha_{n}\}$在线性变换$T$下的像线性无关，则$T$为可逆变换。（　）}
+\fillblank
+\smallitem{（2）设$W$是线性变换$T$的不变子空间，且$W\neq\{0\}$，则$W$中一定包含有$T$的特征子空间。（　）}
+\clearpage
+\smallitem{（3）设矩阵$A$的Jordan矩阵为$J_{A}$，如果矩阵函数$f(A)$有意义，则$f(J_{A})$是$f(A)$的Jordan矩阵。（　）}
+\fillblank
+\smallitem{（4）如果矩阵$A$存在LU分解，则矩阵$A$一定有LDV分解。（　）}
+\clearpage
+\smallitem{（5）设矩阵$A$的特征值都是实数，如果$A$为正规矩阵，则$A$一定是Hermite矩阵。（　）}
+\fillblank
+\smallitem{（6）对于任何方阵$A$和$B$，性质$e^{A}e^{B}=e^{A+B}$都成立。（　）}
+\clearpage
+
+\bigitem{二、填空题（3×6＝18分）}
+\smallitem{（1）设矩阵$A=\begin{pmatrix}1+2i & 2i & 2 \\ -1 & 4 & -i \\ 1-i & 2 & 1\end{pmatrix}$，其中$i=\sqrt{-1}$，则$\|A\|_{1}=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{（2）设线性空间$V_{3}(F)$上线性变换$T$在基$\{\alpha_{1},\alpha_{2},\alpha_{3}\}$下的变换矩阵为$A$，且向量$(1,3,4)^{T}$是矩阵$A$关于特征值$\lambda_{0}$的一个特征向量，则变换$T$关于$\lambda_{0}$的一个特征向量是\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{（3）设内积空间$\mathbb{R}^{3}$上的正交投影定义为$P(\alpha)=\alpha-(\alpha,u)u$，其中$u=\frac{1}{\sqrt{3}}(1,1,1)^{T}$，则$P(\alpha)$的像空间为\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{（4）设$A=\begin{pmatrix}2 & 3 & 1 & 4 \\ 0 & 2 & 0 & -1 \\ 0 & 0 & 2 & 1 \\ 0 & 0 & 0 & 5\end{pmatrix}$，则矩阵$A$的最小多项式$m_{A}(\lambda)=$\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{（5）设$A=\begin{pmatrix}0 & 1 \\ 1 & 0\end{pmatrix}$，则$\cos A=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{（6）设$A=\begin{pmatrix}1 & 2 & -3 \\ 0 & 3 & 2 \\ 0 & 0 & -1\end{pmatrix}$，$B=\begin{pmatrix}-2 & 0 & 0 \\ 4 & 4 & 0 \\ -3 & 2 & -1\end{pmatrix}$，则矩阵$2A^{2}\otimes B$的特征值为\_\_\_\_\_\_\_\_。}
+\clearpage
+
+\bigpagebreak
+\bigitem{三、（12分）}
+设$A=\begin{pmatrix}-1 & 1 & 0 \\ -4 & 3 & 0 \\ 1 & 0 & 2\end{pmatrix}$，求矩阵函数$e^{At}$。\par
+
+\bigpagebreak
+\bigitem{四、（15分）}
+设线性空间$\mathbb{R}^{2\times2}$上线性变换$T$被定义为：$\forall A\in\mathbb{R}^{2\times2}$，$TA=\begin{pmatrix}1 & 1 \\ 0 & 2\end{pmatrix}A$。\par
+\smallitem{（1）求变换$T$在基$\{E_{11},E_{12},E_{21},E_{22}\}$下的变换矩阵。}
+\smallitem{（2）求变换$T$的特征值和特征子空间，并且求$\mathbb{R}^{2\times2}$的一组基，使得变换$T$在该基下的矩阵为对角矩阵。}
+
+\bigpagebreak
+\bigitem{五、（15分）}
+设矩阵$A=\begin{pmatrix}1 & 0 \\ 0 & 1 \\ 1 & 0\end{pmatrix}$。\par
+\smallitem{（1）求矩阵$A$的奇异值分解。}
+\smallitem{（2）已知矩阵$B$的奇异值分解为$B=U_{2}\begin{pmatrix}2 & 0 & 0 \\ 0 & 1 & 0\end{pmatrix}V_{2}^{H}$，给出$A\otimes B$的奇异值分解。}
+
+\bigpagebreak
+\bigitem{六、（15分）}
+设矩阵$A=\begin{pmatrix}1 & 1 \\ 2 & 2\end{pmatrix}$，$B=\begin{pmatrix}1 & 1 \\ -1 & -1\end{pmatrix}$，$C=\begin{pmatrix}1 & 1 \\ 0 & 2\end{pmatrix}$，给定矩阵方程$AXB=C$。\par
+\smallitem{（1）证明该方程无解。}
+\smallitem{（2）求方程的最佳最小二乘解矩阵$X$。}
+
+\bigpagebreak
+\bigitem{七、（6分）}
+设$P\in\mathbb{C}^{n\times n}$为正交投影矩阵，$\|\cdot\|_{2}$为向量的二范数，证明对于任何向量$X\in\mathbb{C}^{n}$有$\|PX\|_{2}\leq\|X\|_{2}$。\par
+
+\bigpagebreak
+\bigitem{八、（7分）}
+证明$n$阶方阵$A$关于特征值$\lambda_{0}$的Jordan链条$\{x_{1},x_{2},y_{1},y_{2}\}$是线性无关的向量组，链条中打头的$x_{1},y_{1}$是矩阵$A$关于$\lambda_{0}$的特征向量。\par
+
+% ===== 2016年 =====
+
+\yearSection{2016年}
+
+\bigitem{一、判断题（2×6＝12分）}
+\smallitem{（1）在线性空间$\mathbb{R}^{n\times n}$中定义$T(A)=A^{T}$，其中$A^{T}$为矩阵$A$的转置，则$T$为空间$\mathbb{R}^{n\times n}$中的线性变换。（　）}
+\fillblank
+\smallitem{（2）设$u$是内积空间$[V_{n}(F);(\alpha,\beta)]$中的向量，如果$u$与空间中的任何向量均正交，则$u$是零向量。（　）}
+\clearpage
+\smallitem{（3）如果对于任何的向量$b\in\mathbb{R}^{m}$，线性方程组$A_{m\times n}X=b$都相容，则矩阵$A$有右逆。（　）}
+\fillblank
+\smallitem{（4）矩阵$\begin{pmatrix}\lambda_{1} & 0 \\ 0 & \lambda_{2}\end{pmatrix}$与矩阵$\begin{pmatrix}-\lambda_{1} & 0 \\ 0 & -\lambda_{2}\end{pmatrix}$是相似的。（　）}
+\clearpage
+\smallitem{（5）$\mathbb{R}^{n}$中任何投影变换的变换矩阵都是正规矩阵。（　）}
+\fillblank
+\smallitem{（6）设$A$为$n$阶方阵，则任何有意义的矩阵函数$f(A)$都可以表示为一个次数不超过$n-1$次的矩阵多项式。（　）}
+\clearpage
+
+\bigitem{二、填空题（每空3分，共18分）}
+\smallitem{（1）设矩阵$A=\begin{pmatrix}1+i & i & 2 \\ -1 & 3 & -i \\ i & 2 & 3\end{pmatrix}$，其中$i=\sqrt{-1}$，则$\|A\|_{\infty}=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{（2）设$\mathbb{R}^{2\times3}$的子空间$W=\{\begin{pmatrix}0 & y & z \\ x & 0 & 0\end{pmatrix}\mid x+y=z\}$，则空间$W$的一组基为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{（3）设$n$阶方阵$A\neq I$，且$A^{2}+A=2I$，则矩阵$A$的谱半径$\rho(A)=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{（4）设$A=\begin{pmatrix}3 & 5 \\ 0 & -2\end{pmatrix}$，3阶方阵$B$的特征值为$1,2,4$，则矩阵$A\otimes B$的行列式为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{（5）设$A=\begin{pmatrix}1 & 0 & 0 \\ 0 & -2 & 1 \\ 0 & 0 & -2\end{pmatrix}$，则$A^{20}=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{（6）设矩阵$A=\begin{pmatrix}\frac{1}{5} & 0 & 0 \\ 0 & \frac{1}{2} & 0 \\ 0 & 0 & \frac{2}{3}\end{pmatrix}$，则$\sum_{k=0}^{\infty} A^{k}=$\_\_\_\_\_\_\_\_。}
+\clearpage
+
+\bigpagebreak
+\bigitem{三、（12分）}
+设线性空间$\mathbb{R}^{4}$上的线性变换$T$在基$\{\alpha_{1},\alpha_{2},\alpha_{3},\alpha_{4}\}$下的变换矩阵为$A=\begin{pmatrix}0 & 0 & 0 & k_{1} \\ 0 & 0 & k_{2} & 0 \\ 0 & k_{3} & 0 & 0 \\ k_{4} & 0 & 0 & 0\end{pmatrix}$。\par
+\smallitem{（1）求变换$T$的不变子空间；}
+\smallitem{（2）将空间$\mathbb{R}^{4}$表示为$T$的不变子空间的直和。}
+
+\bigpagebreak
+\bigitem{四、（15分）}
+多项式空间$P_{5}(x)=\{\sum_{k=0}^{4} a_{k}x^{k}\mid a_{k}\in\mathbb{R}\}$的一组基$\{f_{0}(x),f_{1}(x),\ldots,f_{4}(x)\}$定义如下：$f_{0}(x)=1$，$f_{1}(x)=x$，$f_{k+1}(x)=2xf_{k}(x)-f_{k-1}(x)$，$k=1,2,3$。\par
+\smallitem{（1）求空间的自然基$\{1,x,x^{2},\ldots,x^{4}\}$到基$\{f_{0}(x),f_{1}(x),\ldots,f_{4}(x)\}$的过渡矩阵；}
+\smallitem{（2）求多项式$g(x)=1+x^{2}+2x^{3}$在基$\{f_{0}(x),f_{1}(x),\ldots,f_{4}(x)\}$下的坐标。}
+
+\bigpagebreak
+\bigitem{五、（15分）}
+设矩阵$A=\begin{pmatrix}1 & 2 \\ 0 & 0 \\ 0 & 0\end{pmatrix}$。\par
+\smallitem{（1）求矩阵$A$的奇异值分解；}
+\smallitem{（2）求矩阵$A$的M-P广义逆$A^{+}$。}
+
+\bigpagebreak
+\bigitem{六、（15分）}
+设矩阵$A=\begin{pmatrix}3 & 1 & -1 \\ 1 & 2 & -1 \\ 2 & 1 & 0\end{pmatrix}$，$x_{0}=(1,1,1)^{T}$。\par
+\smallitem{（1）求矩阵函数$e^{At}$；}
+\smallitem{（2）求解常系数线性微分方程组$\frac{dX(t)}{dt}=AX(t)$，$X(0)=x_{0}$。}
+
+\bigpagebreak
+\bigitem{七、证明题（6分＋7分＝13分）}
+\smallitem{（1）设矩阵$A\in\mathbb{C}^{m\times k}$（$m>k$），证明如果矩阵$A$的列向量是标准正交的向量组，则矩阵$AA^{H}$是$\mathbb{C}^{m}$中的正交投影矩阵。}
+\clearpage
+\smallitem{（2）设矩阵$A\in\mathbb{C}^{n\times n}$，$\sigma_{i}$是矩阵$A$的奇异值，$i=1,2,\ldots,r$，$R_{i}$是矩阵$A$的第$i$行$\beta_{i}$的二范数值，即$R_{i}=\|\beta_{i}^{T}\|_{2}$，证明$\sum_{i=1}^{r} \sigma_{i}^{2}=\sum_{i=1}^{n} R_{i}^{2}$。}
+
+% ===== 2015年 =====
+
+\yearSection{2015年}
+
+\bigitem{一、判断题（2×6＝12分）}
+\smallitem{（1）线性空间$\mathbb{R}^{3}$中的正交投影是正交变换。（　）}
+\fillblank
+\smallitem{（2）如果$g(\lambda)=(\lambda-2)(\lambda-5)^{2}$是矩阵$A$的化零多项式，即$g(A)=0$，则2和5是矩阵$A$的特征值。（　）}
+\clearpage
+\smallitem{（3）设$A$为$n$阶方阵，矩阵函数$f(A)$有意义，如果$A$相似于对角矩阵，则$f(A)$也相似于对角矩阵。（　）}
+\fillblank
+\smallitem{（4）如果矩阵运算$A\otimes B=0$，则矩阵$A=0$或者$B=0$。（　）}
+\clearpage
+\smallitem{（5）如果矩阵$A$既有左逆又有右逆，则矩阵$A$一定是方阵，且为可逆矩阵。（　）}
+\fillblank
+\smallitem{（6）对于矩阵$A$和矩阵$A^{+}$的秩，有$\rank(A)=\rank(A^{+})$。（　）}
+\clearpage
+
+\bigitem{二、填空题（每空3分，共27分）}
+\smallitem{（1）设矩阵$A=\begin{pmatrix}1 & 1+2i & 3 \\ 2 & 3-i & -2 \\ 1 & -2 & 2-3i\end{pmatrix}$，其中$i=\sqrt{-1}$，则$\|A\|_{\infty}=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{（2）线性空间$W=\{A\in\mathbb{R}^{4\times4}\mid A^{T}=A\}$的维数$\dim W=$\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{（3）设$A=\begin{pmatrix}1 & 3 \\ 0 & -2\end{pmatrix}$，矩阵$B$的特征值为$2,3,4$，则矩阵$A\otimes B$的特征值为\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{（4）设线性空间$\mathbb{R}^{3}$中的线性变换$T$被定义为绕向量$e_{2}=(0,1,0)^{T}$逆时针旋转一个$\theta$角的旋转变换，则变换$T$的一个二维不变子空间是\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{（5）设矩阵$A$的UV分解为$A=\begin{pmatrix}5 & 0 & 0 \\ 3 & 3 & 0 \\ 6 & 4 & -1\end{pmatrix}\begin{pmatrix}1 & 2 & 7 \\ 0 & 2 & 5 \\ 0 & 0 & 2\end{pmatrix}$，则矩阵$A$的LDV分解为\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{（6）设函数矩阵$A(t)=\begin{pmatrix}1 & 0 \\ t^{3} & t\end{pmatrix}$，则$\frac{d(A^{-1}(t))}{dt}=$\_\_\_\_\_\_\_\_。}
+\clearpage
+
+\bigpagebreak
+\bigitem{三、（12分）}
+设$P$为$\mathbb{R}^{3}$中的正交投影，$P$将空间$\mathbb{R}^{3}$中的向量投影到平面$\pi$上，$\pi=\{(x,y,z)^{T}\mid x+y-z=0\}$。求$P$在线性空间$\mathbb{R}^{3}$的自然基$\{e_{1},e_{2},e_{3}\}$下的变换矩阵$A$。\par
+
+\bigpagebreak
+\bigitem{四、（15分）}
+设矩阵$A=\begin{pmatrix}3 & 1 & -1 \\ 1 & 2 & -1 \\ 2 & 1 & 0\end{pmatrix}$。\par
+\smallitem{（1）求可逆矩阵$P$和矩阵$A$的Jordan矩阵$J_{A}$，使得$P^{-1}AP=J_{A}$。}
+\smallitem{（2）设实参数$t\neq0$，求矩阵函数$e^{At}$和矩阵$e^{At}$的Jordan矩阵$J_{e^{At}}$。}
+
+\bigpagebreak
+\bigitem{五、（15分）}
+设矩阵$B=\begin{pmatrix}1 & 1 \\ 1 & 1 \\ 1 & -1\end{pmatrix}$。\par
+\smallitem{（1）求矩阵$A$的奇异值分解。}
+\smallitem{（2）求$A^{+}$。}
+
+\bigpagebreak
+\bigitem{六、（15分）}
+设矩阵$A=\begin{pmatrix}-1 & 2 \\ 0 & t\end{pmatrix}$，$B=\begin{pmatrix}1 & -2 \\ -1 & 0\end{pmatrix}$，$D=\begin{pmatrix}1 & 3 \\ 2 & -3\end{pmatrix}$，矩阵方程为$AX+XB=D$。\par
+\smallitem{（1）讨论$t$为何值，矩阵方程有唯一解。}
+\smallitem{（2）在矩阵方程有唯一解时，求其中的未知矩阵$X$。}
+
+\bigpagebreak
+\bigitem{七、证明题（6分＋7分＝13分）}
+\smallitem{（1）如果矩阵$A$是正规矩阵，且矩阵函数$f(A)$有意义，证明$f(A)$也是正规矩阵。（6分）}
+\clearpage
+\smallitem{（2）（7分）假设$A\in\mathbb{C}^{n\times n}$是可逆的，证明$\|A\|_{2}\|A^{-1}\|_{2}=\frac{\sigma_{\max}}{\sigma_{\min}}$，其中$\sigma_{\max},\sigma_{\min}$分别为$A$的最大和最小奇异值。}
+
+% ===== 2014年 =====
+
+\yearSection{2014年}
+
+\bigitem{一、填空题}
+\smallitem{1. 设矩阵$A=\begin{pmatrix}1 & 3i & 3 \\ 0 & 2+i & 4 \\ 1 & 0 & 2-3i\end{pmatrix}$，其中$i=\sqrt{-1}$，则$\|A\|_{1}=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{2. 矩阵幂级数$\sum_{k=0}^{\infty} \begin{pmatrix}0.2 & 0.4 \\ 0.3 & 0.5\end{pmatrix}^{k}$的和矩阵为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{3. 【仓库所收原稿此小题被遮盖，题干缺失。】}
+\fillblank
+\smallitem{4. 设线性空间$\mathbb{R}^{3}$中的线性变换$T$被定义为绕向量$e_{2}=(0,1,0)^{T}$逆时针旋转一个$\theta$角的旋转变换，则变换$T$的一个二维不变子空间是\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{5. 设$A=\begin{pmatrix}2 & 3 \\ 2 & 5\end{pmatrix}$，$B=\begin{pmatrix}1 & 2 & 7 \\ 0 & 4 & 2 \\ 0 & 3 & 2\end{pmatrix}$，则矩阵$A\otimes B$的行列式为\_\_\_\_\_\_\_\_，$A\otimes B$的秩为\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{6. 设矩阵$A\in\mathbb{R}^{2\times3}$，如果$A$在空间$\mathbb{R}^{2\times3}$的某组基下的坐标是$Vec(A)$，则该组基为\_\_\_\_\_\_\_\_。}
+\clearpage
+
+\bigpagebreak
+\bigitem{二、线性变换}
+已知$T$是空间$V_{4}(\mathbb{R})$上的线性变换，$\{\alpha_{1},\alpha_{2},\alpha_{3},\alpha_{4}\}$为$V_{4}(\mathbb{R})$的基，变换$T$定义如下：$T(\alpha_{1})=2\alpha_{1}$，$T(\alpha_{2})=3\alpha_{2}$，$T(\alpha_{3})=\alpha_{2}+3\alpha_{3}$，$T(\alpha_{4})=-\alpha_{4}$。\par
+\smallitem{（1）求变换$T$在基$\{\alpha_{1},\alpha_{1}+\alpha_{2},2\alpha_{3},\alpha_{3}+\alpha_{4}\}$下的变换矩阵$B$。}
+\smallitem{（2）将$V_{4}(\mathbb{R})$分解为变换$T$的不变子空间的直和。}
+
+\bigpagebreak
+\bigitem{三、原稿缺题}
+【仓库所收2014年资料未显示第三大题题干，未据答案或其他年份编补。】\par
+
+\bigpagebreak
+\bigitem{四、线性方程组}
+设线性方程组$Ax=b$表示如下：$x_{3}=1$，$x_{1}+x_{2}+x_{3}=1$，$x_{1}+x_{2}=1$。\par
+\smallitem{（1）求$A$的满秩分解。}
+\smallitem{（2）计算$A^{+}$。}
+\smallitem{（3）求最佳最小二乘解。}
+
+\bigpagebreak
+\bigitem{五、秩一矩阵}
+设非零向量$\alpha,\beta\in\mathbb{R}^{n}$，$n\geq2$，$A=\alpha\beta^{T}\in\mathbb{R}^{n\times n}$，$\tr(A)$表示矩阵$A$的迹。\par
+\smallitem{（1）求矩阵$A$的特征值。}
+\smallitem{（2）证明$A$的最小多项式是$m_{A}(\lambda)=\lambda^{2}-\tr(A)\lambda$。}
+\smallitem{（3）写出矩阵$A$的Jordan标准型。}
+
+\bigpagebreak
+\bigitem{六、（15分）}
+设矩阵$A=\begin{pmatrix}-1 & 2 \\ 0 & t\end{pmatrix}$，$B=\begin{pmatrix}1 & -2 \\ -1 & 0\end{pmatrix}$，$D=\begin{pmatrix}1 & 3 \\ 2 & -3\end{pmatrix}$，矩阵方程为$AX+XB=D$。\par
+\smallitem{（1）讨论$t$为何值，矩阵方程有唯一解。}
+\smallitem{（2）在矩阵方程有唯一解时，求解其中的未知矩阵$X$。}
+
+% ===== 2013年 =====
+
+\yearSection{2013年}
+
+\bigitem{一、填空题（每空3分，共27分）}
+\smallitem{1. 设矩阵$A=\begin{pmatrix}1 & 2+3i & 3 \\ 2i & 1+i & 4 \\ 1 & 0 & 1-i\end{pmatrix}$，$X=(1,2,1)^{T}$，其中$i=\sqrt{-1}$，则$\|A\|_{\infty}=$\_\_\_\_\_\_\_\_，$\|AX\|_{1}=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{2. 设$n$阶矩阵$A$是投影变换的变换矩阵，秩为$r>0$，则矩阵$\cos A$的特征多项式为\_\_\_\_\_\_\_\_，$\cos A$的最小多项式为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{3. 设方阵$A=\begin{pmatrix}2 & 1 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & 2\end{pmatrix}$，则$A^{5}=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{4. 设向量$u=\frac{1}{\sqrt{2}}(1,0,1)^{T}$，空间$\mathbb{R}^{3}$上的镜像变换$P$定义为$P(\alpha)=\alpha-2(\alpha,u)u$，则变换$P$的一个一维不变子空间为\_\_\_\_\_\_\_\_；一个二维不变子空间为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{5. 设$A=(-2,3)\otimes(1,4)^{T}$，则矩阵$A$的迹$\tr(A)=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{6. 设$A=\begin{pmatrix}3 & 1 \\ 0 & a\end{pmatrix}$，$B=\begin{pmatrix}1 & 3 \\ 0 & 1\end{pmatrix}$，则$AX+XB=2B$有唯一解的充要条件是$a\neq$\_\_\_\_\_\_\_\_。}
+\clearpage
+
+\bigpagebreak
+\bigitem{二、（15分）}
+设实数域上的多项式$p_{1}(x)=x^{3}+2x^{2}+2x+3$，$p_{2}(x)=x^{3}+x^{2}+2x+3$，$p_{3}(x)=-x^{3}+x^{2}-4x-5$，$p_{4}(x)=x^{3}-3x^{2}+6x+7$。\par
+\smallitem{（1）求线性空间$W=L\{p_{1},p_{2},p_{3},p_{4}\}$的维数和一组基；}
+\smallitem{（2）求$W$中的多项式$p(x)=x^{3}+4x^{2}+1$在（1）中所求基下的坐标。}
+
+\bigpagebreak
+\bigitem{三、（15分）}
+设线性空间$\mathbb{R}^{3}$中两组基分别为$\alpha_{1}=(1,0,1)^{T}$，$\alpha_{2}=(2,1,0)^{T}$，$\alpha_{3}=(1,1,1)^{T}$；$\beta_{1}=(1,2,-1)^{T}$，$\beta_{2}=(2,2,-1)^{T}$，$\beta_{3}=(2,-1,-1)^{T}$。\par
+设$T\alpha_{i}=\beta_{i}$，$i=1,2,3$，求变换$T$在基$\{\beta_{1},\beta_{2},\beta_{3}\}$下的变换矩阵$A$。\par
+
+\bigpagebreak
+\bigitem{四、（15分）}
+设矩阵$A=\begin{pmatrix}1 & 0 \\ 0 & 1 \\ 1 & 1\end{pmatrix}$。\par
+\smallitem{（1）求矩阵$A$的奇异值分解。}
+\smallitem{（2）求矩阵$A$的M-P广义逆$A^{+}$。}
+
+\bigpagebreak
+\bigitem{五、（15分）}
+设线性微分方程组$x^{'}(t)=Ax(t)$，$x(0)=x_{0}$，其中$A=\begin{pmatrix}2 & 0 & 0 \\ 0 & 3 & -1 \\ 0 & 1 & 1\end{pmatrix}$，$x_{0}=(1,1,1)^{T}$。\par
+\smallitem{（3）计算矩阵函数$e^{At}$；}
+\smallitem{（4）求该微分方程组的解。}
+
+\bigpagebreak
+\bigitem{六、证明题（共13分，第一小题7分，第二小题6分）}
+\smallitem{（1）设$n$阶方阵$A,B$乘法可交换，即$AB=BA$，证明矩阵$A$的特征子空间都是矩阵$B$的不变子空间。}
+\clearpage
+\smallitem{（2）设$A$是$m\times n$阶矩阵，$A\in\mathbb{C}^{m\times n}$，证明$A^{+}=\lim_{k\to0}A^{H}(AA^{H}+kI)^{-1}$。}
+
+% ===== 2012年 =====
+
+\yearSection{2012年}
+
+\bigitem{一、填空题}
+\smallitem{1. 设矩阵$A=\begin{pmatrix}1 & 3i & 1-2i \\ 2 & 1-i & -3i \\ 1 & 0 & 1+i\end{pmatrix}$，$X=(1,1,1)^{T}$，其中$i=\sqrt{-1}$，则$\|AX\|_{1}=$\_\_\_\_\_\_\_\_，$\|A\|_{1}=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{2. 设矩阵$A=P\begin{pmatrix}2 & 1 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 0\end{pmatrix}P^{-1}$，则$\dim N(A)=$\_\_\_\_\_\_\_\_，$m_{A}(\lambda)=$\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{3. 设矩阵$A=\begin{pmatrix}0 & a & a \\ a & 0 & a \\ a & a & 0\end{pmatrix}$，则$a$满足条件\_\_\_\_\_\_\_\_时，矩阵幂级数$\sum_{k=0}^{\infty} A^{k}$收敛。}
+\fillblank
+\smallitem{4. 设矩阵$A=\begin{pmatrix}1 & 0 & 0 \\ 1 & 2 & 0 \\ 2 & 3 & 3\end{pmatrix}\begin{pmatrix}2 & 3 & -1 \\ 0 & -1 & 2 \\ 0 & 0 & 2\end{pmatrix}$，则$A$的LDV分解为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{5. 设矩阵$A=\begin{pmatrix}1 & 0 & 0 \\ 0 & \frac{1}{2} & 0 \\ 0 & 0 & \frac{1}{3}\end{pmatrix}$，$\sin A$的Jordan矩阵$J_{\sin A}=$\_\_\_\_\_\_\_\_；\par\noindent
+$\lim_{n\to\infty}\sin(A^{n})=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{6. 设$A=\begin{pmatrix}a & 1 \\ 0 & 2\end{pmatrix}$，$B=\begin{pmatrix}3 & 0 \\ 2 & 1\end{pmatrix}$，则矩阵方程$AX+XB=0$有非零解的充要条件是$a=$\_\_\_\_\_\_\_\_（两个值）。}
+\clearpage
+
+\bigpagebreak
+\bigitem{二、线性变换}
+设线性空间$\mathbb{R}^{3}$上的线性变换$T$在基$\{e_{1},e_{2},e_{3}\}$下的变换矩阵为$A=\begin{pmatrix}a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33}\end{pmatrix}$。\par
+\smallitem{（1）求变换$T$在基$\{e_{1},3e_{2},e_{3}\}$下的变换矩阵。}
+\smallitem{（2）求变换$T$在基$\{e_{1},e_{1}+e_{2},e_{3}\}$下的变换矩阵。}
+
+\bigpagebreak
+\bigitem{三、奇异值分解与广义逆}
+设矩阵$A=\begin{pmatrix}2 & 1 \\ 0 & 0 \\ 0 & 0\end{pmatrix}$。\par
+\smallitem{（1）求矩阵$A$的奇异值分解。}
+\smallitem{（2）求矩阵$A$的M-P广义逆$A^{+}$。}
+
+\bigpagebreak
+\bigitem{四、正交投影}
+设$W=L\{(1,1,0)^{T},(1,1,1)^{T}\}$是空间$\mathbb{R}^{3}$的子空间。\par
+\smallitem{（1）求空间$\mathbb{R}^{3}$上的正交投影变换$P$，使得$P$的像空间$R(P)=W$。}
+\smallitem{（2）求空间$\mathbb{R}^{3}$的向量$\alpha=(1,2,3)^{T}$在投影变换$P$下的像。}
+
+\bigpagebreak
+\bigitem{五、矩阵函数}
+设$A=\begin{pmatrix}3 & 0 & 8 \\ 3 & -1 & 6 \\ -2 & 0 & -5\end{pmatrix}$，计算矩阵函数$e^{At}$。\par
+
+\bigpagebreak
+\bigitem{六、证明题}
+\smallitem{（1）设$A$是可逆矩阵，$\sigma_{n}$是矩阵$A$的最小奇异值，证明$\|A^{-1}\|_{2}=1/\sigma_{n}$。}
+\clearpage
+\smallitem{（2）设矩阵$A$和$B$都是$n$阶方阵，证明$\rank(A\otimes B)=\rank(A)\rank(B)$。}
+
+% ===== 2011年 =====
+
+\yearSection{2011年}
+
+\bigitem{一、填空题（每小题5分，共25分）}
+\smallitem{1. 设矩阵$A=\begin{pmatrix}3 & 2i & -2i \\ 2 & 1 & -2 \\ 0 & 1 & 3+2i\end{pmatrix}$，向量$X=(1,2,-1)^{T}$，其中$i=\sqrt{-1}$，则$\|AX\|_{\infty}=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{2. 由向量$\alpha_{1}=(1,2,1)^{T}$，$\alpha_{2}=(1,-1,2)^{T}$生成的$\mathbb{R}^{3}$的子空间$V=L\{\alpha_{1},\alpha_{2}\}$的正交补子空间$V^{\perp}=$\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{3. 设三阶方阵$A$的奇异值为$3,5,2$，则$\|A\|_{F}=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{4. 设线性空间$S=\{A\in\mathbb{R}^{3\times3}\mid A^{T}=-A\}$，则空间的一组基为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{5. 矩阵$A=P\begin{pmatrix}3 & 1 & 0 \\ 0 & 3 & 1 \\ 0 & 0 & 3\end{pmatrix}P^{-1}$，则$\sin(At)=$\_\_\_\_\_\_\_\_。}
+\fillblank
+
+\bigpagebreak
+\bigitem{二、（15分）}
+设$A=\begin{pmatrix}3 & 1 & -1 \\ -2 & 0 & 2 \\ -1 & -1 & 3\end{pmatrix}$。\par
+\smallitem{（1）求矩阵$e^{At}$。}
+\smallitem{（2）求$\frac{d(e^{At})}{dt}$。}
+
+\bigpagebreak
+\bigitem{三、（15分）}
+设矩阵$A=\begin{pmatrix}1 & 0 \\ 0 & 1 \\ 2 & 0 \\ 0 & -1\end{pmatrix}$。\par
+\smallitem{（1）求矩阵$A$的奇异值。}
+\smallitem{（2）求矩阵$A$的奇异值分解。}
+
+\bigpagebreak
+\bigitem{四、（15分）}
+设$A=\begin{pmatrix}1 & 1 & -1 & 1 \\ 0 & 2 & 4 & -2 \\ -1 & 1 & 5 & -3\end{pmatrix}$，$\alpha=(1,1,1)^{T}$。\par
+\smallitem{（1）求矩阵$A$的M-P广义逆$A^{+}$。}
+\smallitem{（2）在矩阵$A$的列空间$R(A)$中求一个向量$\beta$，使$\beta$与$\alpha$在二范数意义下距离最近。}
+
+\bigpagebreak
+\bigitem{五、（15分）}
+设多项式空间$P_{4}[x]$上线性变换$T$定义如下：任取$f(x)=a_{0}+a_{1}x+a_{2}x^{2}+a_{3}x^{3}\in P_{4}[x]$，$Tf(x)=(a_{0}-a_{1})+(a_{1}-a_{2})x+(a_{2}-a_{3})x^{2}+(a_{3}-a_{0})x^{3}$。\par
+\smallitem{（1）求$T$的像空间$R(T)$的基和维数。}
+\smallitem{（2）求$T$的零空间$N(T)$的基和维数。}
+
+\bigpagebreak
+\bigitem{六、证明题（共15分）}
+\smallitem{（1）（7分）证明对任何方阵$A$和$B$，有$e^{A\oplus B}=e^{A}\otimes e^{B}=e^{B}\otimes e^{A}$（$A\oplus B=A\otimes I+I\otimes B$）。}
+\clearpage
+\smallitem{（2）（8分）设酉空间$V_{n}(\mathbb{C})$上的线性变换$T:V_{n}(\mathbb{C})\to V_{n}(\mathbb{C})$满足条件$(T\alpha,\beta)=(\alpha,T\beta)$，证明线性变换$T$在空间的标准正交基$\{\varepsilon_{1},\varepsilon_{2},\ldots,\varepsilon_{n}\}$下的矩阵$A$是Hermite矩阵。}
+
+% ===== 2010年 =====
+
+\yearSection{2010年}
+
+\bigitem{一、填空题（每小题5分，共25分）}
+\smallitem{1. 设4维向量$X=(1,2+i,3i,4-i)^{T}$，其中$i=\sqrt{-1}$，则$\|X\|_{1}=$\_\_\_\_\_\_\_\_，$\|X\|_{2}=$\_\_\_\_\_\_\_\_，$\|X\|_{\infty}=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{2. 已知矩阵$A=\begin{pmatrix}0.2 & 0.3 \\ 0.7 & 0.6\end{pmatrix}$，则矩阵幂级数$\sum_{k=0}^{\infty} A^{k}$收敛的充要条件是\_\_\_\_\_\_\_\_，其和矩阵为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{3. 设$g(\lambda)=(\lambda+1)(\lambda-2)^{2}$，$A_{3\times3}$是一个不可对角化的3阶方阵，$g(A)=0$，则矩阵$A$的最小多项式$m_{A}(\lambda)$的可能形式为\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{4. 设$A=P\begin{pmatrix}2 & 1 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & 2\end{pmatrix}$\_\_\_\_\_\_\_\_。}
+\noindent{\small\color{gray!65!black}缺条件待补}\par
+\clearpage
+\smallitem{5. 设矩阵$A=\begin{pmatrix}3 & -1 \\ 0 & 1\end{pmatrix}$，$B=\begin{pmatrix}2 & 0 \\ 1 & -1\end{pmatrix}$，则矩阵$A\otimes B$的Jordan标准型为\_\_\_\_\_\_\_\_。}
+\fillblank
+
+\bigpagebreak
+\bigitem{二、（15分）}
+设$A=\begin{pmatrix}? & ? & ? \\ 0 & 0 & 1 \\ 0 & 0 & 1\end{pmatrix}$是三维线性空间$V_{3}(\mathbb{R})$上线性变换$T:V_{3}(\mathbb{R})\to V_{3}(\mathbb{R})$在基$\{\alpha_{1},\alpha_{2},\alpha_{3}\}$下的变换矩阵。【矩阵第一行在现有照片中未拍全，以问号标记。】\par
+\smallitem{（1）求线性变换$T$的特征值和特征向量。}
+\smallitem{（2）求空间的一组基，使线性变换$T$在这组基下的矩阵为Jordan矩阵。}
+
+\bigpagebreak
+\bigitem{三、（15分）}
+设$B_{1}=\begin{pmatrix}-2 & 1 \\ 1 & 0\end{pmatrix}$，$B_{2}=\begin{pmatrix}2 & 0 \\ 0 & 2\end{pmatrix}$，$W_{1}=\{A=\begin{pmatrix}x_{1} & x_{2} \\ x_{3} & x_{4}\end{pmatrix}\mid x_{1}+x_{2}+x_{3}-x_{4}=0\}$，$W_{2}=L\{B_{1},B_{2}\}$。\par
+\smallitem{（1）求$W_{1}$的一组基。}
+\smallitem{（2）求和空间$W_{1}+W_{2}$。}
+\smallitem{（3）求和空间$W_{1}+W_{2}$的维数。}
+
+\bigpagebreak
+\bigitem{四、（15分）}
+设$A=\begin{pmatrix}1 & 0 & -1 & 1 \\ 0 & 2 & 2 & 2 \\ -1 & 4 & 5 & 3\end{pmatrix}$。\par
+\smallitem{（1）求矩阵$A$的满秩分解。}
+\smallitem{（2）求矩阵$A$的M-P广义逆$A^{+}$。}
+
+\bigpagebreak
+\bigitem{五、（15分）}
+求如下常系数微分方程组在初始条件$X(0)=(1,1,3)^{T}$下的解$X(t)$：\par
+$\frac{dx_{1}}{dt}=2x_{1}+2x_{2}-x_{3}$；$\frac{dx_{2}}{dt}=-x_{1}-x_{2}+x_{3}$；$\frac{dx_{3}}{dt}=-x_{1}-2x_{2}+2x_{3}$。\par
+
+\bigpagebreak
+\bigitem{六、证明题（共15分）}
+\smallitem{（1）（8分）设$T_{1}$和$T_{2}$是线性空间$V_{n}(F)$上的线性变换，$T_{1}T_{2}=T_{2}T_{1}$，$\lambda_{i}$是$T_{1}$的特征值，证明：（i）$T_{1}$的特征子空间$V_{\lambda_{i}}$是$T_{2}$的不变子空间；（ii）证明$T_{1}$和$T_{2}$有公共的特征向量。}
+\clearpage
+\smallitem{（2）（7分）设$A\in\mathbb{C}^{n\times n}$，矩阵$A$的非零奇异值为$\sigma_{1},\sigma_{2},\ldots,\sigma_{r}$，证明$\|A^{+}\|_{F}^{2}=\sum_{i=1}^{r} (\frac{1}{\sigma_{i}})^{2}$。}
+
+% ===== 2009年 =====
+
+\yearSection{2009年}
+
+\bigitem{一、填空题（25分）}
+（a）矩阵$A=\begin{pmatrix}1+i & i & 2 \\ -1 & 1+3i & 2-i \\ -3i & 3 & -2\end{pmatrix}$，其中$i=\sqrt{-1}$，则$\|A\|_{\infty}=$\_\_\_\_\_\_\_\_。\par
+（b）矩阵$A$的LU分解为$\begin{pmatrix}-1 & 0 & 0 \\ 2 & 2 & 0 \\ 5 & 2 & 3\end{pmatrix}\begin{pmatrix}2 & 3 & 1 \\ 0 & 1 & 4 \\ 0 & 0 & 3\end{pmatrix}$，则矩阵$A$的LDV分解为\_\_\_\_\_\_\_\_。\par
+（c）方阵$A=\begin{pmatrix}-1 & 0 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & 2\end{pmatrix}$，则矩阵$A^{3}+3A^{2}=$\_\_\_\_\_\_\_\_。\par
+（d）矩阵$A=\begin{pmatrix}-1 & 4 & 7 \\ 3 & 5 & 1 \\ 2 & 2 & -2\end{pmatrix}$，则矩阵$e^{3A+2I}$的行列式为\_\_\_\_\_\_\_\_。\par
+（e）矩阵$A=\begin{pmatrix}3 & -1 \\ 0 & 1\end{pmatrix}$，$B=\begin{pmatrix}2 & 0 \\ 1 & -1\end{pmatrix}$，则矩阵$A\otimes B$的最小多项式为\_\_\_\_\_\_\_\_。\par
+
+\bigpagebreak
+\bigitem{二、（15分）}
+已知$T$是空间$\mathbb{R}^{3}$上的旋转变换，绕直线$L\{\alpha=(1,1,1)^{T}\}$，顺$\alpha$正向看去，顺时针旋转$2\pi/3$。\par
+（a）选择空间的基，求旋转变换$T$在所选基下的变换矩阵。\par
+（b）求变换$T$的不变子空间。\par
+
+\bigpagebreak
+\bigitem{三、（15分）}
+设$A=\begin{pmatrix}1 & 1 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & 1\end{pmatrix}$，求一个次数不超过3的矩阵多项式$g(A)$，将矩阵函数$\cos A$用矩阵多项式$g(A)$表示出来。\par
+
+\bigpagebreak
+\bigitem{四、（15分）}
+设$A=\begin{pmatrix}0 & 2 & 0 \\ 1 & 0 & 2 \\ 0 & 1 & 0\end{pmatrix}$，$b=(1,1,1)^{T}$，$R(A)$表示由矩阵$A$的列向量生成的子空间（列空间）。\par
+（a）证明$b\notin R(A)$。\par
+（b）求线性方程组$AX=b$的最佳最小二乘解。\par
+
+\bigpagebreak
+\bigitem{五、（15分）}
+对给定的矩阵$A=\begin{pmatrix}5 & 0 \\ 1 & 2\end{pmatrix}$，$B=\begin{pmatrix}-1 & 0 \\ 5 & 3\end{pmatrix}$，矩阵空间$\mathbb{R}^{2\times2}$上的线性变换$T$被定义为$T(X)=AX+XB$，$\forall X\in\mathbb{R}^{2\times2}$。\par
+（a）求变换$T$在空间$\mathbb{R}^{2\times2}$的基$\{E_{11},E_{21},E_{12},E_{22}\}$下的变换矩阵。\par
+（b）求变换$T$的特征值，讨论$T$是否可逆。\par
+
+\bigpagebreak
+\bigitem{六、证明题（15分）}
+（a）设方阵$A\in\mathbb{C}^{n\times n}$，$A^{+}$是矩阵$A$的M-P广义逆，证明对矩阵的秩有$\rank(A)=\rank(A^{+})$。\par
+（b）设$A$是可逆矩阵，$\sigma_{1}$和$\sigma_{n}$分别是矩阵$A$的最大和最小奇异值，证明$\|A\|_{2}=\sigma_{1}$，$\|A^{-1}\|_{2}=1/\sigma_{n}$。\par
+
+% ===== 2008年 =====
+
+\yearSection{2008年}
+
+\bigitem{一、填空题（每小题5分，共25分）}
+\smallitem{1. 已知矩阵$A=\begin{pmatrix}1 & 2+i & 2 \\ -1 & 1+i & i \\ -3i & 3 & -2\end{pmatrix}$，其中$i=\sqrt{-1}$，则$\|A\|_{1}=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{2. 已知矩阵$A$的LU分解为$\begin{pmatrix}-1 & 0 & 0 \\ 2 & 2 & 0 \\ 5 & 2 & 3\end{pmatrix}\begin{pmatrix}2 & 3 & 1 \\ 0 & 1 & 4 \\ 0 & 0 & 3\end{pmatrix}$，则矩阵$A$的LDV分解为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{3. 设方阵$A$的Jordan矩阵为$\begin{pmatrix}-1 & 0 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & 2\end{pmatrix}$，矩阵$B=A^{2}+3A$，则矩阵$B$的最小多项式为\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{4. 设矩阵$A=\begin{pmatrix}-1 & 4 & 7 \\ 3 & 5 & 1 \\ 2 & 2 & -2\end{pmatrix}$，则矩阵$e^{A}$的行列式为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{5. 设矩阵$A=(1,2,2)^{T}$，$B=\begin{pmatrix}1 & -2 \\ 3 & -5\end{pmatrix}$，则M-P广义逆矩阵$[A\otimes B]^{+}=$\_\_\_\_\_\_\_\_。}
+\fillblank
+
+\bigpagebreak
+\bigitem{二、（15分）}
+已知$T$是线性空间$V_{4}(\mathbb{R})$上的线性变换，$V_{4}(\mathbb{R})$的基为$\{\alpha_{1},\alpha_{2},\alpha_{3},\alpha_{4}\}$，变换$T$定义为：$T\alpha_{1}=3\alpha_{1}-\alpha_{2}+\alpha_{3}$，$T\alpha_{2}=\alpha_{1}+\alpha_{2}-\alpha_{3}$，$T\alpha_{3}=\alpha_{3}$，$T\alpha_{4}=\alpha_{4}$。\par
+\smallitem{（1）求变换$T$的不变子空间；}
+\smallitem{（2）讨论变换$T$是否可以对角化。}
+
+\bigpagebreak
+\bigitem{三、（15分）}
+设$A=\begin{pmatrix}1 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 1\end{pmatrix}$。\par
+\smallitem{（1）计算矩阵函数$\sin A$；}
+\smallitem{（2）求矩阵$\sin A$的Jordan标准形$J_{\sin A}$。}
+
+\bigpagebreak
+\bigitem{四、（15分）}
+设$A=\begin{pmatrix}0 & 2 & 0 \\ 1 & 0 & 2 \\ 0 & 1 & 0\end{pmatrix}$，$b=(1,1,1)^{T}$，设$R(A)$表示由矩阵$A$的列向量生成的子空间（列空间），已知$b\notin R(A)$。在$A$的列空间$R(A)$中求一点$\alpha$，使得在向量的2范数下，$\alpha$离$b$的距离最近。\par
+
+\bigpagebreak
+\bigitem{五、（15分）}
+设给定矩阵$A=\begin{pmatrix}5 & 0 \\ 1 & 2\end{pmatrix}$，$B=\begin{pmatrix}-1 & 0 \\ 5 & 3\end{pmatrix}$，矩阵空间$\mathbb{R}^{2\times2}$上的线性变换$T$被定义为$T(X)=kX+AXB$，$\forall X\in\mathbb{R}^{2\times2}$。\par
+\smallitem{（1）求变换$T$在空间$\mathbb{R}^{2\times2}$的基$\{E_{11},E_{21},E_{12},E_{22}\}$下的坐标式与变换矩阵。}
+\smallitem{（2）讨论参数$k$取何值，变换$T$是可逆变换。}
+
+\bigpagebreak
+\bigitem{六、证明题（共15分）}
+\smallitem{（1）（7分）设矩阵$A=[a_{ij}]_{n\times n}$是正规矩阵，$A$的谱为$\{\lambda_{1},\lambda_{2},\ldots,\lambda_{s}\}$，证明$\sum_{i=1}^{s} |\lambda_{i}|^{2}=\sum_{i=1}^{n} \sum_{j=1}^{n} |a_{ij}|^{2}$。}
+\clearpage
+\smallitem{（2）（8分）设方阵$A\in\mathbb{C}^{n\times n}$，$Y=AX$是空间$\mathbb{C}^{n}$中的投影变换，证明空间$\mathbb{C}^{n}$有直和分解$\mathbb{C}^{n}=R(A)\oplus R(I-A)$。}
+
+% ===== 2007年 =====
+
+\yearSection{2007年}
+
+\bigitem{一、填空题（每题5分，共25分）}
+\smallitem{1. 设$A=\begin{pmatrix}1 & -1 & 1 \\ i & 2+i & 1+i \\ 2 & i & 1-i\end{pmatrix}$，$X=(1,1,1)^{T}$，$i^{2}=-1$，则$\|A\|_{1}=$\_\_\_\_\_\_\_\_，$\|A\|_{\infty}=$\_\_\_\_\_\_\_\_，$\|AX\|_{1}=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{2. 设三阶方阵$A$的特征值为$1,-1,2$，$B=A^{3}-5A^{2}$，则$B$的最小多项式为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{3. 设$A=\begin{pmatrix}1 & 1 & 1 \\ 0 & 1 & 0 \\ 0 & 0 & 1\end{pmatrix}$，则$A$的Jordan标准形为\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{4. 设$A=\begin{pmatrix}1 & -2 \\ -1 & 0\end{pmatrix}$，$B=\begin{pmatrix}0 & 1 \\ 1 & 0\end{pmatrix}$，则$A\otimes B$的全部特征值为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{5. 设$x_{1},x_{2},\ldots,x_{m}$（$m>1$）是$\mathbb{R}^{n}$中两两正交的单位列向量，记$A=[x_{1},x_{2},\ldots,x_{m}]$，则$A^{+}=$\_\_\_\_\_\_\_\_。}
+\fillblank
+
+\bigpagebreak
+\bigitem{二、（12分）}
+设$\alpha=(1,2,\ldots,n)^{T}$，$\beta=(1,1,\ldots,1)^{T}$。\par
+\smallitem{1. 计算$\beta^{T}\otimes\alpha$。}
+\smallitem{2. 计算$\beta\otimes\alpha^{T}$，并讨论$\beta\otimes\alpha^{T}$的谱半径与$\|\beta\otimes\alpha^{T}\|_{1}$的关系。}
+
+\bigpagebreak
+\bigitem{三、（14分）}
+已知多项式空间$\mathbb{R}_{2}[t]$的一组基为$f_{1}(t)=1-t$，$f_{2}(t)=1+t^{2}$，$f_{3}(t)=t+2t^{2}$。线性变换$T$满足$T(f_{1}(t))=2+t^{2}$，$T(f_{2}(t))=t$，$T(f_{3}(t))=1+t+t^{2}$。\par
+\smallitem{1. 求$T$在已知基下的矩阵。}
+\smallitem{2. 设$f(t)=1+2t+3t^{2}$，求$T(f(t))$。}
+
+\bigpagebreak
+\bigitem{四、（15分）}
+设$A=\begin{pmatrix}1 & 0 & 1 \\ 0 & 1 & 1 \\ 1 & 1 & 2\end{pmatrix}$，$b=(1,1,1)^{T}$。\par
+\smallitem{1. 求$A$的满秩分解。}
+\smallitem{2. 求$A^{+}$。}
+\smallitem{3. 求线性方程组$AX=b$的最佳的最小二乘解。}
+
+\bigpagebreak
+\bigitem{五、（12分）}
+已知$A=\begin{pmatrix}-2 & 1 & 0 \\ -4 & 2 & 0 \\ 1 & 0 & 1\end{pmatrix}$，求$e^{At}$。\par
+
+\bigpagebreak
+\bigitem{六、（12分）}
+讨论矩阵幂级数$\sum_{k=1}^{\infty} \frac{1}{k^{2}}\begin{pmatrix}-2 & 1 \\ -1 & 0\end{pmatrix}^{k}$的敛散性。\par
+
+\bigpagebreak
+\bigitem{七、（10分）}
+设$A$为$m\times n$矩阵，$B$为$n\times k$矩阵，$R(A)$和$R(AB)$分别表示$A$和$AB$的列空间（或值域），证明$R(AB)=R(A)$的充要条件是存在$k\times n$矩阵$C$，使得$ABC=A$。\par
+
+% ===== 2006年 =====
+
+\yearSection{2006年}
+
+\bigitem{一、填空题（每题5分，共25分）}
+\smallitem{1. 已知$x=(1,2,1-i,0)^{T}$，$A=\begin{pmatrix}1 & 2 & 0 & -7 \\ -1 & 0 & 2 & i \\ -3i & 5 & -1 & 0\end{pmatrix}$，$i^{2}=-1$，则$\|x\|_{1}=$\_\_\_\_\_\_\_\_，$\|x\|_{\infty}=$\_\_\_\_\_\_\_\_，$\|A\|_{1}=$\_\_\_\_\_\_\_\_，$\|A\|_{\infty}=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{2. 设$A\in\mathbb{C}^{n\times n}$的特征值为$\lambda_{1},\lambda_{2},\ldots,\lambda_{n}$，$B$为$m\times m$的全1矩阵，则$A\otimes B$的特征值为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{3. 矩阵$A=\begin{pmatrix}3 & 1 & 1 \\ 0 & 4 & 0 \\ -1 & 1 & 5\end{pmatrix}$的最小多项式为\_\_\_\_\_\_\_\_，其Jordan标准形为\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{4. 设$\alpha_{1},\alpha_{2},\alpha_{3}$为线性空间$V$的一组基，$\sigma$是$V$的线性变换，且$\sigma(\alpha_{1})=\alpha_{1}$，$\sigma(\alpha_{2})=\alpha_{1}+\alpha_{2}$，$\sigma(\alpha_{3})=\alpha_{1}+\alpha_{2}+\alpha_{3}$，则$2\sigma-\sigma^{-1}$在基$\{\alpha_{1},\alpha_{2},\alpha_{3}\}$下的矩阵为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{5. 设$A\in\mathbb{C}^{m\times n}$的所有元素均为3，当$m=$\_\_\_\_\_\_\_\_时，$A$右可逆；当$n=$\_\_\_\_\_\_\_\_时，$A$左可逆。}
+\fillblank
+
+\bigpagebreak
+\bigitem{二、（12分）}
+设$A$为$n$阶幂等矩阵（$A^{2}=A$），$R(A)$和$N(A)$分别表示$A$的值域和零空间，求$R(A)\cap N(A)$。\par
+
+\bigpagebreak
+\bigitem{三、（15分）}
+已知$P=\begin{pmatrix}1 & 0 \\ 2 & 1\end{pmatrix}$，在$\mathbb{R}^{2\times2}$中定义变换$\sigma$为$\sigma(X)=PXP^{-1}$，$\forall X\in\mathbb{R}^{2\times2}$。\par
+\smallitem{1. 验证$\sigma$是线性变换。}
+\smallitem{2. 求$\sigma$在基$E_{11}=\begin{pmatrix}1 & 0 \\ 0 & 0\end{pmatrix}$，$E_{12}=\begin{pmatrix}0 & 1 \\ 0 & 0\end{pmatrix}$，$E_{21}=\begin{pmatrix}0 & 0 \\ 1 & 0\end{pmatrix}$，$E_{22}=\begin{pmatrix}0 & 0 \\ 0 & 1\end{pmatrix}$下的矩阵。}
+\smallitem{3. 求$\sigma$的特征值与特征向量。}
+
+\bigpagebreak
+\bigitem{四、（15分）}
+已知$A=\begin{pmatrix}-1 & 1 & 2 & -2 \\ 2 & 1 & -1 & -2 \\ 0 & 1 & 1 & -2\end{pmatrix}$，$b=(0,0,154)^{T}$。\par
+\smallitem{1. 求$A$的满秩分解。}
+\smallitem{2. 求$A^{+}$。}
+\smallitem{3. 求$Ax=b$的最佳的最小二乘解。}
+
+\bigpagebreak
+\bigitem{五、（15分）}
+设$A=\begin{pmatrix}1 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 1\end{pmatrix}$。\par
+\smallitem{1. 求$A$的最小多项式$m_{A}(\lambda)$；}
+\smallitem{2. 计算矩阵函数$e^{At}$。}
+
+\bigpagebreak
+\bigitem{六、（8分）}
+证明$(A\otimes B)^{+}=A^{+}\otimes B^{+}$。\par
+
+\bigpagebreak
+\bigitem{七、（10分）}
+设$A\in\mathbb{R}^{m\times n}$，$b\in\mathbb{R}^{m}$且线性方程组$Ax=b$有解。证明：\par
+\smallitem{1. 在$A^{T}$的值域$R(A^{T})$中，必有$Ax=b$的解；}
+\smallitem{2. 在$A^{T}$的值域$R(A^{T})$中，只有$Ax=b$的一个解。}
+
+% ===== 2005年 =====
+
+\yearSection{2005年}
+
+\bigitem{一、填空题（每题5分，共25分）}
+\smallitem{1. 已知$A=\begin{pmatrix}1 & 0 & i \\ 0 & 1 & 2 \\ -i & 2 & 5\end{pmatrix}$，$i=\sqrt{-1}$，则$\|A\|_{1}=$\_\_\_\_\_\_\_\_，$\|A\|_{2}=$\_\_\_\_\_\_\_\_，$\|A\|_{F}=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{2. 已知$n$阶方阵$A$的元素均为1，则$A$的最小多项式$m_{A}(\lambda)=$\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{3. 设$A=\diag(1,2,\ldots,n)$为$n$阶对角阵，$m$阶方阵$B$的特征值为$\lambda_{1},\lambda_{2},\ldots,\lambda_{m}$（$m>1$），则$A\otimes B$的特征值为\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{4. 已知$A\in\mathbb{C}^{n\times n}$及$A^{+}$，设$B=\left( A \\ A \right)$，则$B^{+}=$\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{5. 已知$A=\begin{pmatrix}0.1 & 0.3 \\ 0.7 & 0.6\end{pmatrix}$，则矩阵幂级数$\sum_{k=0}^{\infty} A^{k}$收敛，其和为\_\_\_\_\_\_\_\_。}
+\fillblank
+
+\bigpagebreak
+\bigitem{二、（14分）}
+设$A=\begin{pmatrix}\sqrt{3} & 2 \\ 0 & \sqrt{3}\end{pmatrix}$，求矩阵$A$的极分解。\par
+
+\bigpagebreak
+\bigitem{三、计算（每题7分，共14分）}
+\smallitem{1. 设$A_{m\times m}$和$B_{n\times n}$都是酉矩阵，求$(A^{H}\otimes B)(A\otimes B^{H})$。}
+\clearpage
+\smallitem{2. 设$x$是$m$维列向量，$y$是$n$维列向量，$\|x\|_{2}=\|y\|_{2}=1$，求$\|x\otimes y\|_{2}$。}
+\clearpage
+
+\bigpagebreak
+\bigitem{四、（16分）}
+设$A=\begin{pmatrix}1 & 0 & 1 \\ 0 & 1 & 1 \\ 1 & 1 & 2\end{pmatrix}$，$b=(1,1,1)^{T}$。\par
+\smallitem{1. 求$A$的满秩分解。}
+\smallitem{2. 求$A^{+}$。}
+\smallitem{3. 求方程组$Ax=b$的最佳最小二乘解。}
+
+\bigpagebreak
+\bigitem{五、（16分）}
+已知矩阵$A=\begin{pmatrix}1 & 0 & -2 \\ 0 & 1 & 1 \\ -1 & -2 & 1\end{pmatrix}$。\par
+\smallitem{1. 求$A$的最小多项式$m_{A}(\lambda)$。}
+\smallitem{2. 计算$\ln A$。}
+\smallitem{3. 将$\ln A$展开成矩阵幂级数。}
+
+\bigpagebreak
+\bigitem{六、（7分）}
+设$A$为$m\times n$矩阵，$B$为$n\times k$矩阵，证明$R(AB)=R(A)$的充分必要条件是存在$k\times n$矩阵$C$，使$ABC=A$。其中$R(A)=R(T_{A})$，$R(A)$为$A$的列空间，亦即$T_{A}$的值域。\par
+
+\bigpagebreak
+\bigitem{七、（8分）}
+设$A$和$B$分别是$m$阶和$n$阶矩阵，若$A$和$B$无公共的特征值，则满足等式$AX=XB$的矩阵$X\in P^{m\times n}$只能是零矩阵。\par
+
+% ===== 2004年 =====
+
+\yearSection{2004年}
+
+\bigitem{一、填空题（5×8＝40分）}
+\smallitem{1. 已知矩阵$A=\begin{pmatrix}2 & 1+i & 3+i \\ 1 & 2+i & 2 \\ -3i & 1 & 1\end{pmatrix}$，$X=(1,1,1)^{T}$，其中$i=\sqrt{-1}$，则$\|A\|_{1}=$\_\_\_\_\_\_\_\_，$\|AX\|_{1}=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{2. 设线性空间$V$中向量组$\alpha_{1},\alpha_{2},\alpha_{3},\alpha_{4}$线性无关，则向量组$\beta_{1}=\alpha_{1}+\alpha_{2}$，$\beta_{2}=\alpha_{2}+\alpha_{3}$，$\beta_{3}=\alpha_{3}+\alpha_{4}$，$\beta_{4}=\alpha_{4}+\alpha_{1}$生成的子空间$W$的一组基为\_\_\_\_\_\_\_\_，$\dim W=$\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{3. 设$\alpha_{1},\alpha_{2},\alpha_{3}$为线性空间$V$的一组基，$\sigma$是$V$的线性变换，且$\sigma(\alpha_{1})=\alpha_{1}$，$\sigma(\alpha_{2})=\alpha_{1}+\alpha_{2}$，$\sigma(\alpha_{3})=\alpha_{1}+\alpha_{2}+\alpha_{3}$，则$2\sigma-\sigma^{-1}$在基$\{\alpha_{1},\alpha_{2},\alpha_{3}\}$下的矩阵为\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{4. 设矩阵$A=\begin{pmatrix}0 & 1 & 0 & 0 \\ 1 & 0 & 0 & 0 \\ 0 & 0 & y & 1 \\ 0 & 0 & 1 & 2\end{pmatrix}$，有一个特征值为3，则$y=$\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{5. 设$a,b,c$为参数，矩阵$A=\begin{pmatrix}3 & a & b \\ 0 & 3 & c \\ 0 & 0 & 2\end{pmatrix}$的所有可能的Jordan矩阵为\_\_\_\_\_\_\_\_，$A$可对角化的充要条件是\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{6. 已知矩阵$A$的LU分解为$\begin{pmatrix}1 & 0 & 0 \\ 2 & 2 & 0 \\ 2 & 2 & 3\end{pmatrix}\begin{pmatrix}3 & 2 & 2 \\ 0 & 2 & 2 \\ 0 & 0 & 1\end{pmatrix}$，则$A$的LDV分解为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{7. 设$A_{3\times3}$的特征值为$1,2,3$，则矩阵$e^{A}$的行列式为\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{8. 下列等式成立的有\_\_\_\_\_\_\_\_。}
+\clearpage
+（a）$N(A^{+})=N(A^{H})$；（b）$R(A^{+})=R(A^{H})$；（c）$\|VU\|_{2}=\|A\|_{2}$，$U$为酉矩阵；（d）$|A|=\sum_{i=1}^{n} \sigma_{i}$，其中$\sigma_{i}$为$A$的奇异值；（e）$\dim R(A)+\dim N(A)=n$，$A\in\mathbb{R}^{m\times n}$。\par
+
+\bigpagebreak
+\bigitem{二、（15分）}
+设$A=\begin{pmatrix}1 & 1 \\ 0 & 0\end{pmatrix}$，求$e^{A},\sin A,\cos A$。\par
+
+\bigpagebreak
+\bigitem{三、（12分）}
+讨论矩阵幂级数$\sum_{k=1}^{\infty} \frac{1}{k^{2}}A^{k}$的敛散性，其中$A=\begin{pmatrix}1 & 4 \\ -1 & -3\end{pmatrix}$。\par
+
+\bigpagebreak
+\bigitem{四、（15分）}
+设$A=\begin{pmatrix}1 & 0 & 0 & 1 \\ 1 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 \\ 0 & 0 & 1 & 1\end{pmatrix}$，$b=(1,0,1,0)^{T}$。\par
+\smallitem{（1）证明方程组$Ax=b$是不相容的；}
+\smallitem{（2）求矩阵$A$的M-P广义逆$A^{+}$；}
+\smallitem{（3）求$Ax=b$的最佳的最小二乘解。}
+
+\bigpagebreak
+\bigitem{五、（9分）}
+证明相似的矩阵有相同的最小多项式。\par
+
+\bigpagebreak
+\bigitem{六、（9分）}
+设$A,B,C,D\in\mathbb{R}^{n\times n}$，且两两可交换，并满足$AC+BD=E$（$E$为$n$阶单位阵），又设方程$ABX=0$、$AX=0$与$BX=0$的解空间分别为$W,W_{1},W_{2}$，证明$W=W_{1}\oplus W_{2}$。\par
+
+% ===== 2003年 =====
+
+\yearSection{2003年}
+
+\bigitem{一、填空题（每小题4分，共32分）}
+\smallitem{1. 已知矩阵$A=\begin{pmatrix}1 & 2+i & 2 \\ -1 & 1+i & i \\ -3i & 3 & -2\end{pmatrix}$，其中$i=\sqrt{-1}$，则$\|A\|_{1}=$\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{2. 已知$T$是线性空间$V_{3}(F)$上的线性变换，且有$T\alpha_{1}=\alpha_{1}+2\alpha_{2}+\alpha_{3}$，$T\alpha_{2}=\alpha_{2}-\alpha_{3}$，$T\alpha_{3}=\alpha_{3}$，则变换$T$在基$\{\alpha_{1},\alpha_{2},\alpha_{3}\}$下的变换矩阵为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{3. 已知矩阵$A$的LU分解为$\begin{pmatrix}1 & 0 & 0 \\ 2 & 1 & 0 \\ 3 & 0 & 1\end{pmatrix}\begin{pmatrix}2 & 4 & 0 \\ 0 & 3 & 6 \\ 0 & 0 & 1\end{pmatrix}$，则$A$的LDV分解为\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{4. 方阵$A$的谱半径$\rho(A)<1$时，有$\lim_{n\to\infty}A^{n}=$\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{5. 设$V_{n}(F)$上线性变换$T$的特征值子空间分解为$V_{n}(F)=V_{\lambda=1}\oplus V_{\lambda=2}$，又$\dim V_{\lambda=1}=2$，$\dim V_{\lambda=3}=1$，$\dim V_{\lambda=2}=2$，则$T$的对角矩阵表示为\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{6. 设$A_{3\times3}$的特征值为$1,2,0$，则矩阵$\sin A$的特征值为\_\_\_\_\_\_\_\_。}
+\clearpage
+\smallitem{7. 已知正规矩阵$A_{3\times3}$的特征值为$\lambda_{1}=-2$，$\lambda_{2}=1+2i$，$\lambda_{3}=1$，则$A$的奇异值为\_\_\_\_\_\_\_\_。}
+\fillblank
+\smallitem{8. 如果$A_{3\times3}$的最小多项式$m_{A}(\lambda)=(\lambda-2)(\lambda+3)^{2}$，则$A$的Jordan矩阵为\_\_\_\_\_\_\_\_。}
+\clearpage
+
+\bigpagebreak
+\bigitem{二、（12分）}
+在欧氏空间$\mathbb{R}^{3}$中求一个正交变换$T$，使得$T(\alpha_{1})=e_{3}$，$T(\alpha_{2})=e_{1}$，其中$\alpha_{1}=\frac{1}{\sqrt{2}}(1,0,1)^{T}$，$\alpha_{2}=\frac{1}{\sqrt{2}}(1,0,-1)^{T}$。\par
+
+\bigpagebreak
+\bigitem{三、（15分）}
+设$A=\begin{pmatrix}1 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 1\end{pmatrix}$。\par
+\smallitem{（1）求$A$的Jordan矩阵$J_{A}$和可逆矩阵$P$，使$P^{-1}AP=J_{A}$；}
+\smallitem{（2）计算矩阵函数$\cos A$；}
+\smallitem{（3）求$\cos A$的Jordan矩阵$J_{\cos A}$和可逆矩阵$Q$，使$Q^{-1}(\cos A)Q=J_{\cos A}$。}
+
+\bigpagebreak
+\bigitem{四、（15分）}
+设$A=\begin{pmatrix}0 & 2 & 0 \\ 1 & 0 & 2 \\ 0 & 1 & 0\end{pmatrix}$，$b=(1,1,1)^{T}$，已知$b\notin R(A)$。\par
+\smallitem{（1）求矩阵$A$的M-P广义逆$A^{+}$。}
+\smallitem{（2）在$A$的列空间$R(A)$中求一点$\alpha$，使得在向量的2范数下，$\alpha$离$b$的距离最近。}
+
+\bigpagebreak
+\bigitem{五、（12分）}
+设$A=\begin{pmatrix}3 & 1 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 2\end{pmatrix}$，$f(t)=(1,0,1)^{T}$，求解微分方程组$X^{'}(t)=AX(t)+f(t)$，$X(0)=(1,2,-1)^{T}$。\par
+
+\bigpagebreak
+\bigitem{六、证明题（共14分）}
+\smallitem{（1）（6分）设$A$和$B$均为$n$阶幂等矩阵，证明$A$相似于$B$的充分必要条件是$\dim R(A)=\dim R(B)$。}
+\clearpage
+\smallitem{（2）（8分）设$A$为$n$阶Hermite矩阵，$\lambda_{1},\lambda_{2},\ldots,\lambda_{n}$是$A$的$n$个特征值。证明存在$\mathbb{C}^{n}$中的标准正交基$\{u_{1},u_{2},\ldots,u_{n}\}$，使得对$\mathbb{C}^{n}$中的任意向量$X$，$X=c_{1}u_{1}+c_{2}u_{2}+\cdots+c_{n}u_{n}$时，有$\rho(X)=\frac{(AX,X)}{(X,X)}=\frac{|c_{1}|^{2}\lambda_{1}+|c_{2}|^{2}\lambda_{2}+\cdots+|c_{n}|^{2}\lambda_{n}}{\|C\|_{2}^{2}}$，其中$C=(c_{1},c_{2},\ldots,c_{n})^{T}$。}
+
+% ===== 2002年 =====
+
+\yearSection{2002年}
+
+\bigitem{一、（12分）}
+设$A=\begin{pmatrix}1 & -1 & 1 \\ i & 2+i & 1+i \\ 2 & i & 1-i\end{pmatrix}$，$X=(1,1,1)^{T}$。\par
+\smallitem{1. 计算$\|A\|_{1}$与$\|A\|_{\infty}$。}
+\smallitem{2. 计算$\|AX\|_{1}$与$\|AX\|_{\infty}$。}
+
+\bigpagebreak
+\bigitem{二、（16分）}
+\smallitem{1. 已知3阶方阵$A$的特征值为$1,-1,2$，$B=A^{3}-5A^{2}$，求$B$的最小多项式。}
+\clearpage
+\smallitem{2. 设$f(z)=\sqrt{z}$，$A=\begin{pmatrix}1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2\end{pmatrix}$，求$f(A)$。}
+\clearpage
+
+\bigpagebreak
+\bigitem{三、（16分）}
+设线性方程组为$x_{1}+x_{2}+2x_{3}=1$，$2x_{2}+2x_{3}=1$，$x_{1}+x_{3}=2$。\par
+\smallitem{1. 证明方程组是不相容的。}
+\smallitem{2. 求方程组最佳的最小二乘解。}
+\smallitem{3. 求误差$\|\delta\|_{2}$。}
+
+\bigpagebreak
+\bigitem{四、（20分）}
+设$\mathbb{R}^{2\times2}$为实数域上所有2阶方阵的全体，在$\mathbb{R}^{2\times2}$中取一固定矩阵$A=\begin{pmatrix}a & b \\ c & d\end{pmatrix}$，在$\mathbb{R}^{2\times2}$中定义$\sigma(X)=AX-XA$，$\forall X\in\mathbb{R}^{2\times2}$。\par
+\smallitem{1. 证明$\sigma$是$\mathbb{R}^{2\times2}$的线性变换。}
+\smallitem{2. 求$\sigma$在基$E_{1}=\begin{pmatrix}1 & 0 \\ 0 & 0\end{pmatrix}$，$E_{2}=\begin{pmatrix}0 & 1 \\ 0 & 0\end{pmatrix}$，$E_{3}=\begin{pmatrix}0 & 0 \\ 1 & 0\end{pmatrix}$，$E_{4}=\begin{pmatrix}0 & 0 \\ 0 & 1\end{pmatrix}$下的矩阵。}
+\smallitem{3. 证明0是$\sigma$的特征值。}
+\smallitem{4. 试讨论特征值0的重数对于$a,b,c,d$的依赖关系。}
+
+\bigpagebreak
+\bigitem{五、（16分）}
+\smallitem{1. 设$A_{k}=\begin{pmatrix}2^{-k} & 0 \\ 3^{-k} & \frac{(-1)^{k}}{5^{k}}\end{pmatrix}$，$k=1,2,\ldots$，求$\sum_{k=1}^{\infty} A_{k}$。}
+\clearpage
+\smallitem{2. 讨论幂级数$\sum_{k=1}^{\infty} \frac{1}{k}A^{k}$的敛散性，其中$A=\begin{pmatrix}-2 & 1 \\ -1 & 0\end{pmatrix}$。}
+\clearpage
+
+\bigpagebreak
+\bigitem{六、（6分）}
+若$A$既是正规矩阵（$A^{H}A=AA^{H}$）又是幂零矩阵（存在正整数$m$，使$A^{m}=0$），证明$A=0$。\par
+
+\bigpagebreak
+\bigitem{七、（7分）}
+证明方阵$A$相似于对角阵的充分必要条件是对$A$的任一特征值$\lambda$，$r(\lambda I-A)=r((\lambda I-A)^{2})$。\par
+
+\bigpagebreak
+\bigitem{八、（7分）}
+设$A,B,C,D\in\mathbb{R}^{n\times n}$两两可交换，且$AC+BC=I$，证明$N(AB)=N(A)\oplus N(B)$。\par
+
+% ===== 2001年 =====
+
+\yearSection{2001年}
+
+\bigitem{一、（10分）}
+已知矩阵$A=\begin{pmatrix}0 & 2 & i \\ 5 & -1 & 0 \\ 2 & i & -1\end{pmatrix}$，其中$i=\sqrt{-1}$。\par
+\smallitem{1. 计算$\|A\|_{1}$和$\|A\|_{\infty}$。}
+\smallitem{2. 如果$x=(2,0,i)^{T}$，计算$\|Ax\|_{1}$和$\|Ax\|_{\infty}$。}
+
+\bigpagebreak
+\bigitem{二、（15分）}
+\smallitem{1. 已知三阶方阵$A$的特征值为$1,-1,2$，$B=A^{3}-5A^{2}$，求$B$的最小多项式。（8分）}
+\clearpage
+\smallitem{2. 已知$n$阶方阵$A$的元素均为1，求$A$的最小多项式。（7分）}
+\clearpage
+
+\bigpagebreak
+\bigitem{三、（15分）}
+讨论矩阵幂级数$\sum_{k=1}^{\infty} \frac{1}{k^{2}}A^{k}$的收敛性，其中$A=\begin{pmatrix}-2 & 1 & -1 \\ 0 & 1 & 0 \\ 1 & 1 & 0\end{pmatrix}$。\par
+
+\bigpagebreak
+\bigitem{四、（15分）}
+设$A=\begin{pmatrix}1 & -1 & 2 \\ 2 & -2 & 1 \\ 0 & 0 & 1 \\ 1 & -1 & 0\end{pmatrix}$，$b=(1,2,1,1)^{T}$。\par
+\smallitem{1. 证明线性方程组$Ax=b$不相容。（5分）}
+\smallitem{2. 求该方程组的最佳的最小二乘解。（10分）}
+
+\bigpagebreak
+\bigitem{五、（15分）}
+设线性空间$P_{3}[x]$上线性变换$T$如下确定：$T(1+x+x^{2})=2-x$，$T(x+x^{2})=1-x$，$T(x^{3})=2x+3x^{2}$。\par
+求$T$在$P_{3}[x]$的基$\{1,1-x,(1-x)^{2}\}$下的变换矩阵$B$。\par
+
+\bigpagebreak
+\bigitem{六、（15分）}
+求解线性微分方程组$x^{'}(t)=\begin{pmatrix}1 & 0 & 0 \\ 0 & 1 & -1 \\ -1 & 0 & 1\end{pmatrix}x(t)$，$x(0)=(1,2,3)^{T}$。\par
+
+\bigpagebreak
+\bigitem{七、（8分）}
+设$V_{1}$与$V_{2}$分别是齐次线性方程组$x_{1}+x_{2}+\cdots+x_{n}=0$与$x_{1}=x_{2}=\cdots=x_{n}$的解空间。证明$\mathbb{C}^{n}=V_{1}\oplus V_{2}$。\par
+
+\bigpagebreak
+\bigitem{八、（7分）}
+设$A,B\in\mathbb{C}^{n\times n}$，且$A^{n}=B^{n}=0$，$A^{n-1}\neq0$，$B^{n-1}\neq0$，证明$A$与$B$相似。\par
+
+% ===== 2000年 =====
+
+\yearSection{2000年}
+
+\bigitem{一、（10分）}
+\smallitem{1. 设$A=\begin{pmatrix}1 & 1+i & 2 \\ 3 & 1 & i \\ 1 & 5 & 2\end{pmatrix}$，求$\|A\|_{1}$。}
+\clearpage
+\smallitem{2. 设$x=(1,1,1)^{T}$，求$\|Ax\|_{1}$。}
+\clearpage
+
+\bigpagebreak
+\bigitem{二、（12分）}
+设$S$为空间$\mathbb{R}^{3}$的线性变换，对任意$x=(x_{1},x_{2},x_{3})^{T}\in\mathbb{R}^{3}$，定义$S(x)=(\frac{1}{3}x_{1}-\frac{2}{3}x_{2}-\frac{2}{3}x_{3},-\frac{2}{3}x_{1}+\frac{1}{3}x_{2}-\frac{2}{3}x_{3},-\frac{2}{3}x_{1}-\frac{2}{3}x_{2}+\frac{1}{3}x_{3})^{T}$。\par
+\smallitem{1. 求$S$在自然基下的矩阵；}
+\smallitem{2. 求单位向量$u$，使$S$是对于镜面$u^{\perp}$的镜像变换。}
+
+\bigpagebreak
+\bigitem{三、（15分）}
+设$A=\begin{pmatrix}1 & 2 \\ 0 & 0 \\ 2 & 4\end{pmatrix}$，$b=(1,1,2)^{T}$。\par
+\smallitem{1. 证明$b\notin R(A)$；}
+\smallitem{2. 求向量$b$到子空间$R(A)$的最短距离。}
+
+\bigpagebreak
+\bigitem{四、（15分）}
+设$A=\begin{pmatrix}2 & 1 & 4 \\ 0 & 2 & 0 \\ 0 & 3 & 1\end{pmatrix}$。\par
+\smallitem{1. 求$A$的最小多项式；}
+\smallitem{2. 求$e^{At}$。}
+
+\bigpagebreak
+\bigitem{五、（15分）}
+讨论矩阵幂级数$\sum_{k=1}^{\infty} \frac{1}{k^{2}}\begin{pmatrix}-2 & 1 \\ -1 & 0\end{pmatrix}^{k}$的敛散性。\par
+
+\bigpagebreak
+\bigitem{六、（15分）}
+设$\mathbb{R}^{2\times2}$是实数域$\mathbb{R}$上全体二阶方阵所构成的线性空间，取定一矩阵$A=\begin{pmatrix}a & b \\ c & d\end{pmatrix}$，在$\mathbb{R}^{2\times2}$中定义变换$\sigma:X\mapsto AXA$，$\forall X\in\mathbb{R}^{2\times2}$。\par
+\smallitem{1. 证明$\sigma$是线性变换；}
+\smallitem{2. 求$\sigma$在基$E_{1}=\begin{pmatrix}1 & 0 \\ 0 & 0\end{pmatrix}$，$E_{2}=\begin{pmatrix}0 & 1 \\ 0 & 0\end{pmatrix}$，$E_{3}=\begin{pmatrix}0 & 0 \\ 1 & 0\end{pmatrix}$，$E_{4}=\begin{pmatrix}0 & 0 \\ 0 & 1\end{pmatrix}$下的矩阵。}
+
+\bigpagebreak
+\bigitem{七、（10分）}
+设$A\in\mathbb{C}^{m\times n}$，$m<n$，且$AA^{H}=I_{m}$。\par
+\smallitem{1. 证明$A^{H}A$酉相似于对角形，并求此对角形。}
+\smallitem{2. 求$\|A^{H}A\|_{2}$。}
+
+\bigpagebreak
+\bigitem{八、（8分）}
+证明非零方阵$A$相似于对角阵的必要充分条件是对任意常数$c$，$\rank(cE-A)=\rank((cE-A)^{2})$。\par
+
+\end{document}
